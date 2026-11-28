@@ -25,10 +25,16 @@ import {
 
 const LINK_BITLY_PENDAFTARAN = "https://bit.ly/betterlife_apply";
 
+interface DivisionGroup {
+  label: string;
+  items: string[];
+}
+
 interface DivisionSubSection {
   heading: string;
-  quote?: string;
-  items: string[];
+  focus?: string;
+  lead?: string;
+  groups: DivisionGroup[];
 }
 
 interface DivisionItem {
@@ -58,73 +64,106 @@ const divisions: DivisionItem[] = [
     quote:
       '"Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal"',
     icon: ShieldCheck,
-    respLabel: "JOBDESK INTI (SEMUA KATEGORI PARTNER)",
-    reqLabel: "KEBIJAKAN UMUM & KRITERIA WAJIB",
+    respLabel: "FOKUS DIVISI",
+    reqLabel: "STANDAR MITRA & KUALITAS",
     responsibilities: [
-      "Melaksanakan sesi/program sesuai penugasan BTC (paket Weekly Reset, Monthly Recovery, Monthly Growth, Transformation) dan/atau program BTB (Starter, Growth, Strategic—online, offline, maupun hybrid).",
-      "Menyusun catatan sesi, action plan/rekomendasi, serta evaluasi perkembangan klien sesuai format/SOP BetterLife.",
-      "Mengikuti onboarding, lisensi/standarisasi internal BetterLife, supervisi/pengembangan kompetensi, serta tinjauan kinerja berkala.",
+      "Menjaga kualitas kemitraan, standarisasi mutu layanan, dan kepatuhan standar BetterLife pada ekosistem Expert Partner.",
     ],
     requirements: [
-      "Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal: penilaian berbasis jam terbang praktik, rekam jejak penanganan kasus/program, etika profesi, dan standar mutu BetterLife—bukan usia biologis.",
-      "Rekam Jejak & Jam Terbang Terverifikasi: Memiliki bukti pengalaman praktik nyata, portofolio klien/program, serta jam terbang yang terukur sesuai jenjang grading (Associate, Professional, Senior, Principal).",
-      "Kepatuhan Etik & Kerahasiaan: Mematuhi kode etik profesi, menjaga keamanan emosional pengguna, dan melindungi kerahasiaan data klien/perusahaan.",
-      "Standar Operasional & Kualitas: Menggunakan mekanisme resmi BetterLife (jadwal, dokumentasi, pelaporan, dan auto matching berbasis asesmen) serta memenuhi target mutu layanan (ketepatan jadwal, respons, dan evaluasi).",
-      "Kesiapan Kolaborasi Lintas Peran: Mampu bekerja sama dalam ekosistem Mental Health & Productivity (rujukan/kolaborasi antar-ahli, monitoring program, dan continuous improvement).",
+      "Menerapkan prinsip Expertise over Age serta menjaga mutu, etika, dan kelancaran kolaborasi mitra ahli.",
     ],
     subSections: [
       {
-        heading: "1. Kebijakan Umum & Kriteria Wajib BetterLife Expert Partner",
-        quote:
-          "Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal: penilaian berbasis jam terbang praktik, rekam jejak penanganan kasus/program, etika profesi, dan standar mutu BetterLife—bukan usia biologis.",
-        items: [
-          "Kriteria Wajib (Semua Kategori Partner) — Rekam Jejak & Jam Terbang Terverifikasi: Memiliki bukti pengalaman praktik nyata, portofolio klien/program, serta jam terbang yang terukur sesuai jenjang grading (Associate, Professional, Senior, Principal).",
-          "Kriteria Wajib (Semua Kategori Partner) — Kepatuhan Etik & Kerahasiaan: Mematuhi kode etik profesi, menjaga keamanan emosional pengguna, dan melindungi kerahasiaan data klien/perusahaan.",
-          "Kriteria Wajib (Semua Kategori Partner) — Standar Operasional & Kualitas: Menggunakan mekanisme resmi BetterLife (jadwal, dokumentasi, pelaporan, dan auto matching berbasis asesmen) serta memenuhi target mutu layanan (ketepatan jadwal, respons, dan evaluasi).",
-          "Kriteria Wajib (Semua Kategori Partner) — Kesiapan Kolaborasi Lintas Peran: Mampu bekerja sama dalam ekosistem Mental Health & Productivity (rujukan/kolaborasi antar-ahli, monitoring program, dan continuous improvement).",
-          "Jobdesk Inti (Semua Kategori Partner) — Melaksanakan sesi/program sesuai penugasan BTC (paket Weekly Reset, Monthly Recovery, Monthly Growth, Transformation) dan/atau program BTB (Starter, Growth, Strategic—online, offline, maupun hybrid).",
-          "Jobdesk Inti (Semua Kategori Partner) — Menyusun catatan sesi, action plan/rekomendasi, serta evaluasi perkembangan klien sesuai format/SOP BetterLife.",
-          "Jobdesk Inti (Semua Kategori Partner) — Mengikuti onboarding, lisensi/standarisasi internal BetterLife, supervisi/pengembangan kompetensi, serta tinjauan kinerja berkala.",
+        heading: "1. Kriteria Wajib BetterLife Expert Partner",
+        lead: "Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal: penilaian berbasis jam terbang praktik, rekam jejak penanganan kasus/program, etika profesi, dan standar mutu BetterLife—bukan usia biologis.",
+        groups: [
+          {
+            label: "Kriteria Wajib (Semua Kategori Partner)",
+            items: [
+              "Rekam Jejak & Jam Terbang Terverifikasi: Memiliki bukti pengalaman praktik nyata, portofolio klien/program, serta jam terbang yang terukur sesuai jenjang grading (Associate, Professional, Senior, Principal).",
+              "Kepatuhan Etik & Kerahasiaan: Mematuhi kode etik profesi, menjaga keamanan emosional pengguna, dan melindungi kerahasiaan data klien/perusahaan.",
+              "Standar Operasional & Kualitas: Menggunakan mekanisme resmi BetterLife (jadwal, dokumentasi, pelaporan, dan auto matching berbasis asesmen) serta memenuhi target mutu layanan (ketepatan jadwal, respons, dan evaluasi).",
+              "Kesiapan Kolaborasi Lintas Peran: Mampu bekerja sama dalam ekosistem Mental Health & Productivity (rujukan/kolaborasi antar-ahli, monitoring program, dan continuous improvement).",
+            ],
+          },
+          {
+            label: "Jobdesk Inti (Semua Kategori Partner)",
+            items: [
+              "Melaksanakan sesi/program sesuai penugasan BTC (paket Weekly Reset, Monthly Recovery, Monthly Growth, Transformation) dan/atau program BTB (Starter, Growth, Strategic—online, offline, maupun hybrid).",
+              "Menyusun catatan sesi, action plan/rekomendasi, serta evaluasi perkembangan klien sesuai format/SOP BetterLife.",
+              "Mengikuti onboarding, lisensi/standarisasi internal BetterLife, supervisi/pengembangan kompetensi, serta tinjauan kinerja berkala.",
+            ],
+          },
         ],
       },
       {
         heading: "2. Psikolog S1 (Konsultan)",
-        quote:
+        focus:
           "Fokus: Konseling non-klinis, edukasi psikologis, asesmen/pemetaan awal non-patologis, serta pendampingan penyesuaian hidup, karier, dan produktivitas.",
-        items: [
-          "Kriteria Wajib — Kualifikasi Pendidikan: Sarjana Psikologi (S1 Psikologi) dengan rekam jejak praktik konseling/konsultasi psikologis atau pengembangan SDM yang relevan.",
-          "Kriteria Wajib — Jam Terbang & Pengalaman: Jam terbang konseling/pendampingan terukur (minimal pada level Associate/Professional sesuai grading) dengan pengalaman menangani isu stres kerja/akademik, burnout awal, transisi karier, relasi, dan manajemen produktivitas.",
-          "Kriteria Wajib — Batas Kewenangan Klinis: Memahami dan mematuhi batas kompetensi S1—tidak melakukan diagnosis gangguan klinis maupun psikoterapi klinis; wajib merujuk kasus berisiko tinggi/klinis ke Psikolog Klinis atau psikiater sesuai SOP.",
-          "Jobdesk Utama — Melaksanakan sesi konsultasi/konseling individu (BTC) dan sesi pendampingan peserta program perusahaan (BTB) dalam ruang lingkup non-klinis.",
-          "Jobdesk Utama — Menyusun personal wellness mapping, action plan harian/mingguan, dan progress check bersama klien.",
-          "Jobdesk Utama — Menjadi fasilitator/narasumber webinar, edukasi, atau workshop tematik (manajemen stres, work-life balance, kebiasaan kerja sehat).",
+        groups: [
+          {
+            label: "Kriteria Wajib",
+            items: [
+              "Kualifikasi Pendidikan: Sarjana Psikologi (S1 Psikologi) dengan rekam jejak praktik konseling/konsultasi psikologis atau pengembangan SDM yang relevan.",
+              "Jam Terbang & Pengalaman: Jam terbang konseling/pendampingan terukur (minimal pada level Associate/Professional sesuai grading) dengan pengalaman menangani isu stres kerja/akademik, burnout awal, transisi karier, relasi, dan manajemen produktivitas.",
+              "Batas Kewenangan Klinis: Memahami dan mematuhi batas kompetensi S1—tidak melakukan diagnosis gangguan klinis maupun psikoterapi klinis; wajib merujuk kasus berisiko tinggi/klinis ke Psikolog Klinis atau psikiater sesuai SOP.",
+            ],
+          },
+          {
+            label: "Jobdesk Utama",
+            items: [
+              "Melaksanakan sesi konsultasi/konseling individu (BTC) dan sesi pendampingan peserta program perusahaan (BTB) dalam ruang lingkup non-klinis.",
+              "Menyusun personal wellness mapping, action plan harian/mingguan, dan progress check bersama klien.",
+              "Menjadi fasilitator/narasumber webinar, edukasi, atau workshop tematik (manajemen stres, work-life balance, kebiasaan kerja sehat).",
+            ],
+          },
         ],
       },
       {
         heading: "3. Psikolog Klinis",
-        quote:
+        focus:
           "Fokus: Asesmen psikologis mendalam, penanganan kondisi klinis/emosional yang lebih kompleks, intervensi klinis, serta supervisi/penanganan kasus berisiko tinggi.",
-        items: [
-          "Kriteria Wajib — Kualifikasi & Legalitas Profesi: Magister Psikologi Profesi (S2/Psikolog Klinis) dengan izin/registrasi/kredensial profesi yang berlaku sesuai regulasi dan asosiasi profesi.",
-          "Kriteria Wajib — Jam Terbang Klinis: Jam terbang praktik klinis yang matang dan terverifikasi (asesmen klinis, perumusan kasus, dan intervensi psikologis), dengan bobot jam terbang dan spesialisasi lebih tinggi untuk jenjang Senior dan Principal.",
-          "Kriteria Wajib — Kesiapan Penanganan Krisis & Rujukan: Memiliki ketepatan keputusan klinis, manajemen batas profesional, serta protokol penanganan risiko/krisis dan rujukan medis/psikiatrik.",
-          "Jobdesk Utama — Melakukan asesmen psikologis, interpretasi hasil asesmen, penyusunan treatment plan, dan sesi konseling/terapi psikologis pada kasus individu maupun rujukan internal.",
-          "Jobdesk Utama — Menangani kasus dengan kompleksitas emosional/klinis yang lebih tinggi (misalnya kecemasan signifikan, burnout berat, trauma/konflik kompleks) serta memberikan second opinion atau rujukan lanjutan bila diperlukan.",
-          "Jobdesk Utama — Mendukung program BTB tingkat lanjut (employee assistance, leadership/executive wellbeing, konsultasi klinis/HR, serta clinical supervision atau penyusunan standar klinis sesuai grade).",
+        groups: [
+          {
+            label: "Kriteria Wajib",
+            items: [
+              "Kualifikasi & Legalitas Profesi: Magister Psikologi Profesi (S2/Psikolog Klinis) dengan izin/registrasi/kredensial profesi yang berlaku sesuai regulasi dan asosiasi profesi.",
+              "Jam Terbang Klinis: Jam terbang praktik klinis yang matang dan terverifikasi (asesmen klinis, perumusan kasus, dan intervensi psikologis), dengan bobot jam terbang dan spesialisasi lebih tinggi untuk jenjang Senior dan Principal.",
+              "Kesiapan Penanganan Krisis & Rujukan: Memiliki ketepatan keputusan klinis, manajemen batas profesional, serta protokol penanganan risiko/krisis dan rujukan medis/psikiatrik.",
+            ],
+          },
+          {
+            label: "Jobdesk Utama",
+            items: [
+              "Melakukan asesmen psikologis, interpretasi hasil asesmen, penyusunan treatment plan, dan sesi konseling/terapi psikologis pada kasus individu maupun rujukan internal.",
+              "Menangani kasus dengan kompleksitas emosional/klinis yang lebih tinggi (misalnya kecemasan signifikan, burnout berat, trauma/konflik kompleks) serta memberikan second opinion atau rujukan lanjutan bila diperlukan.",
+              "Mendukung program BTB tingkat lanjut (employee assistance, leadership/executive wellbeing, konsultasi klinis/HR, serta clinical supervision atau penyusunan standar klinis sesuai grade).",
+            ],
+          },
         ],
       },
       {
         heading: "4. Wellness Coach",
-        quote:
+        focus:
           "Fokus: Perubahan perilaku berkelanjutan (behavior change), pembentukan kebiasaan sehat, manajemen produktivitas, transisi/arah karier, dan holistic wellbeing.",
-        items: [
-          "Kriteria Wajib — Kredensial & Jam Terbang Coaching: Memiliki sertifikasi/pelatihan coaching atau wellness/productivity coaching yang kredibel serta jam terbang sesi coaching atau pendampingan program yang terdokumentasi.",
-          "Kriteria Wajib — Rekam Jejak Hasil Pendampingan: Terbukti mampu mendampingi klien/tim mencapai target perilaku, kebiasaan, dan performa terukur secara konsisten.",
-          "Kriteria Wajib — Batas Peran Klinis: Menjaga batas peran jelas sebagai coach (berorientasi tujuan, strategi, akuntabilitas, dan kebiasaan ke depan)—bukan terapi psikologis atau penanganan gangguan klinis; berkoordinasi dengan psikolog/admin bila muncul indikasi klinis.",
-          "Jobdesk Utama — Menjalankan sesi wellness & productivity coaching pada paket BTC (terutama penguatan kebiasaan, growth roadmap, dan transformasi gaya hidup/produktivitas) serta pendampingan pasca-sesi.",
-          "Jobdesk Utama — Membantu klien menyusun target terukur, habit tracking, dan evaluasi kemajuan mingguan/bulanan.",
-          "Jobdesk Utama — Memfasilitasi coaching kelompok/eksekutif, workshop produktivitas/habit building, atau program wellbeing BTB.",
-          "Memiliki pengalaman di bidang Yoga/Meditasi lebih diminati dan menjadi nilai plus.",
+        groups: [
+          {
+            label: "Kriteria Wajib",
+            items: [
+              "Kredensial & Jam Terbang Coaching: Memiliki sertifikasi/pelatihan coaching atau wellness/productivity coaching yang kredibel serta jam terbang sesi coaching atau pendampingan program yang terdokumentasi.",
+              "Rekam Jejak Hasil Pendampingan: Terbukti mampu mendampingi klien/tim mencapai target perilaku, kebiasaan, dan performa terukur secara konsisten.",
+              "Batas Peran Klinis: Menjaga batas peran jelas sebagai coach (berorientasi tujuan, strategi, akuntabilitas, dan kebiasaan ke depan)—bukan terapi psikologis atau penanganan gangguan klinis; berkoordinasi dengan psikolog/admin bila muncul indikasi klinis.",
+            ],
+          },
+          {
+            label: "Jobdesk Utama",
+            items: [
+              "Menjalankan sesi wellness & productivity coaching pada paket BTC (terutama penguatan kebiasaan, growth roadmap, dan transformasi gaya hidup/produktivitas) serta pendampingan pasca-sesi.",
+              "Membantu klien menyusun target terukur, habit tracking, dan evaluasi kemajuan mingguan/bulanan.",
+              "Memfasilitasi coaching kelompok/eksekutif, workshop produktivitas/habit building, atau program wellbeing BTB.",
+              "Memiliki pengalaman di bidang Yoga/Meditasi lebih diminati dan menjadi nilai plus.",
+            ],
+          },
         ],
       },
     ],
@@ -134,13 +173,12 @@ const divisions: DivisionItem[] = [
     },
     plusPoints: [
       "Memiliki pengalaman di bidang Yoga/Meditasi lebih diminati dan menjadi nilai plus",
-      "Jenjang grading terstruktur: Associate, Professional, Senior, dan Principal",
     ],
   },
   {
     id: "marketing-brand-community",
     title: "Marketing, Brand & Community",
-    shortDesc: "Akuisisi Pengguna & Mitra, Identitas Brand, dan Komunitas",
+    shortDesc: "Akuisisi pengguna & mitra, identitas brand, dan komunitas",
     quote:
       '"Menggerakkan pertumbuhan akuisisi pengguna dan mitra, menjaga konsistensi identitas brand, serta membangun ruang komunitas yang suportif"',
     icon: Megaphone,
@@ -155,13 +193,13 @@ const divisions: DivisionItem[] = [
       "Inisiatif, adaptif, dan terbiasa memantau hasil kampanye secara terukur.",
     ],
     plusPoints: [
-      "Memperoleh pengalaman langsung membangun brand & ekosistem komunitas kesehatan mental dari fase awal dengan dampak sosial nyata serta portofolio kampanye terukur",
+      "Memperoleh pengalaman langsung membangun brand dan ekosistem komunitas kesehatan mental dari fase awal dengan dampak sosial nyata serta portofolio kampanye terukur",
     ],
   },
   {
     id: "service-operation",
     title: "Service Operation",
-    shortDesc: "Kelancaran Operasional Harian, Penjadwalan, & Kualitas layanan",
+    shortDesc: "Kelancaran operasional harian, penjadwalan, dan kualitas layanan",
     quote:
       '"Menjaga kelancaran operasional layanan harian, koordinasi session/program, serta kualitas pengalaman pengguna dan mitra"',
     icon: Settings,
@@ -182,7 +220,7 @@ const divisions: DivisionItem[] = [
   {
     id: "product-program-development",
     title: "Product & Program Development",
-    shortDesc: "Perancangan Produk Digital & Program Layanan Berdampak",
+    shortDesc: "Perancangan produk digital dan program layanan berdampak",
     quote:
       '"Merancang, mengembangkan, dan menyempurnakan produk digital serta program layanan kesehatan mental BetterLife"',
     icon: Layers,
@@ -201,10 +239,10 @@ const divisions: DivisionItem[] = [
     ],
   },
   {
-    id: "administrasi-bisnis",
-    title: "Administrasi Bisnis",
-    shortDesc: "Struktur, Dokumen, & Kesiapan Investor",
-    quote: '"Struktur, Dokumen, & Kesiapan Investor"',
+    id: "admin-bisnis",
+    title: "Admin Bisnis",
+    shortDesc: "Struktur, dokumen, dan kesiapan investor",
+    quote: '"Struktur, dokumen, dan kesiapan investor"',
     icon: Briefcase,
     responsibilities: [
       "Merapikan & menyusun pitch deck draft & executive summary",
@@ -230,7 +268,7 @@ const divisions: DivisionItem[] = [
   {
     id: "tim-design",
     title: "Tim Design",
-    shortDesc: "Visual Story & Clarity of Idea",
+    shortDesc: "Visual story & clarity of idea",
     quote: '"Visual story & clarity of idea"',
     icon: PenTool,
     responsibilities: [
@@ -662,22 +700,36 @@ export default function Home() {
                                 <h4 className="text-[13.5px] font-[family-name:var(--font-poppins)] font-bold text-[#232323]">
                                   {sub.heading}
                                 </h4>
-                                {sub.quote && (
+                                {sub.focus && (
                                   <p className="mt-1 text-xs font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
-                                    {sub.quote}
+                                    {sub.focus}
                                   </p>
                                 )}
-                                <ul className="mt-2.5 space-y-2 text-[13px] text-slate-600 leading-relaxed">
-                                  {sub.items.map((pt) => (
-                                    <li
-                                      key={pt}
-                                      className="flex items-start gap-2.5"
-                                    >
-                                      <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
-                                      <span>{pt}</span>
-                                    </li>
+                                {sub.lead && (
+                                  <p className="mt-2 text-[13px] text-slate-700 leading-relaxed">
+                                    {sub.lead}
+                                  </p>
+                                )}
+                                <div className="mt-3 space-y-3">
+                                  {sub.groups.map((grp) => (
+                                    <div key={grp.label}>
+                                      <p className="text-[11px] font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-700">
+                                        {grp.label}
+                                      </p>
+                                      <ul className="mt-1.5 space-y-1.5 text-[13px] text-slate-600 leading-relaxed">
+                                        {grp.items.map((pt) => (
+                                          <li
+                                            key={pt}
+                                            className="flex items-start gap-2.5"
+                                          >
+                                            <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
+                                            <span>{pt}</span>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
                                   ))}
-                                </ul>
+                                </div>
                               </div>
                             ))}
                           </div>
@@ -753,7 +805,7 @@ export default function Home() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-[#69BEEF]" />
-                <span>Efektivitas Penggunaan AI</span>
+                <span>Efektivitas penggunaan AI</span>
               </li>
             </ul>
           </div>
