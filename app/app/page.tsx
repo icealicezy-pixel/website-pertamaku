@@ -21,6 +21,7 @@ import {
   Megaphone,
   Settings,
   Layers,
+  Users,
 } from "lucide-react";
 
 const LINK_BITLY_PENDAFTARAN = "https://bit.ly/betterlife_apply";
@@ -58,23 +59,57 @@ interface DivisionItem {
 
 const divisions: DivisionItem[] = [
   {
-    id: "expert-partner-relations-qa",
-    title: "Expert Partner Relations & Quality Assurance",
+    id: "partner-relations-qa",
+    title: "Partner Relations & Quality Assurance",
     shortDesc: "Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan",
     quote:
-      '"Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal"',
+      '"SPESIFIKASI TANGGUNG JAWAB & KRITERIA — Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan"',
     icon: ShieldCheck,
-    respLabel: "FOKUS DIVISI",
-    reqLabel: "STANDAR MITRA & KUALITAS",
+    respLabel: "TANGGUNG JAWAB UTAMA (WHAT YOU DO)",
+    reqLabel: "KRITERIA WAJIB (MUST HAVE)",
     responsibilities: [
-      "Menjaga kualitas kemitraan, standarisasi mutu layanan, dan kepatuhan standar BetterLife pada ekosistem Expert Partner.",
+      "Scouting & Onboarding: Melakukan mapping, pendekatan, dan seleksi ketat terhadap Psikolog Klinis dan Life Coach potensial yang berintegritas dan memiliki taksu dalam bidangnya.",
+      "Kepatuhan & Kontrak: Memastikan seluruh mitra melengkapi dokumen legalitas (SIP/sertifikasi) dan menandatangani Perjanjian Kerja Sama (PKS) yang sah dan sesuai standar.",
+      "Relationship Management: Menjadi titik kontak utama bagi mitra ahli, membangun komunikasi yang suportif dan profesional.",
+      "Performance & Quality Control: Memantau kepatuhan jadwal, standar layanan, dan efektivitas sesi (berdasarkan feedback pengguna dan data AI) untuk menjaga kualitas tinggi yang dijanjikan BetterLife.",
+      "Admin & Revenue Sharing: Mengelola administrasi penjadwalan mitra dan memverifikasi data sesi agar proses revenue sharing (bagi hasil) berjalan akurat dan tepat waktu.",
     ],
     requirements: [
-      "Menerapkan prinsip Expertise over Age serta menjaga mutu, etika, dan kelancaran kolaborasi mitra ahli.",
+      "Wanita, usia maksimal 25 tahun (sesuai mandat CEO).",
+      "Pendidikan minimal S1 Psikologi (untuk memahami latar belakang mitra) atau jurusan komunikasi/manajemen dengan peminatan SDM/kemitraan.",
+      "Memiliki pengalaman kerja riil 1–2 tahun (masuk kategori Junior Professional) dalam bidang partnership, talent acquisition, atau community relations.",
+      "Memiliki empati tinggi, kemampuan komunikasi asertif, dan ketelitian administratif yang kuat.",
+    ],
+    plusPoints: [
+      "Memiliki jaringan luas di komunitas psikolog/coach di Indonesia.",
+      "Berpengalaman menggunakan platform manajemen hubungan (CRM tools atau spreadsheet lanjutan) untuk operasional mitra.",
+      "Memiliki sertifikasi atau pemahaman mendalam tentang coaching atau prinsip-prinsip psikologi.",
+    ],
+  },
+  {
+    id: "expert-partner",
+    title: "Expert Partner",
+    shortDesc: "Kemitraan Ahli Klinis, Konsultan & Wellness Coach",
+    quote:
+      '"Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal"',
+    icon: Users,
+    respLabel: "JOBDESK INTI (SEMUA KATEGORI PARTNER)",
+    reqLabel: "KEBIJAKAN UMUM & KRITERIA WAJIB",
+    responsibilities: [
+      "Melaksanakan sesi/program sesuai penugasan BTC (paket Weekly Reset, Monthly Recovery, Monthly Growth, Transformation) dan/atau program BTB (Starter, Growth, Strategic—online, offline, maupun hybrid).",
+      "Menyusun catatan sesi, action plan/rekomendasi, serta evaluasi perkembangan klien sesuai format/SOP BetterLife.",
+      "Mengikuti onboarding, lisensi/standarisasi internal BetterLife, supervisi/pengembangan kompetensi, serta tinjauan kinerja berkala.",
+    ],
+    requirements: [
+      "Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal: penilaian berbasis jam terbang praktik, rekam jejak penanganan kasus/program, etika profesi, dan standar mutu BetterLife—bukan usia biologis.",
+      "Rekam Jejak & Jam Terbang Terverifikasi: Memiliki bukti pengalaman praktik nyata, portofolio klien/program, serta jam terbang yang terukur sesuai jenjang grading (Associate, Professional, Senior, Principal).",
+      "Kepatuhan Etik & Kerahasiaan: Mematuhi kode etik profesi, menjaga keamanan emosional pengguna, dan melindungi kerahasiaan data klien/perusahaan.",
+      "Standar Operasional & Kualitas: Menggunakan mekanisme resmi BetterLife (jadwal, dokumentasi, pelaporan, dan auto matching berbasis asesmen) serta memenuhi target mutu layanan (ketepatan jadwal, respons, dan evaluasi).",
+      "Kesiapan Kolaborasi Lintas Peran: Mampu bekerja sama dalam ekosistem Mental Health & Productivity (rujukan/kolaborasi antar-ahli, monitoring program, dan continuous improvement).",
     ],
     subSections: [
       {
-        heading: "1. Kriteria Wajib BetterLife Expert Partner",
+        heading: "1. Kebijakan Umum & Kriteria Wajib BetterLife Expert Partner",
         lead: "Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal: penilaian berbasis jam terbang praktik, rekam jejak penanganan kasus/program, etika profesi, dan standar mutu BetterLife—bukan usia biologis.",
         groups: [
           {
@@ -410,15 +445,8 @@ const generalRequirements = [
   "Long-term thinking (bukan hit & run).",
 ];
 
-const exclusiveBenefits = [
-  {
-    title: "Konversi Proyek & Karier",
-    desc: "Seluruh proyek yang dikerjakan dapat dikonversi sebagai kredit Exclusive Paid Internship. Kandidat dengan performa terbaik berpeluang diprioritaskan untuk perpanjangan kontrak kerja profesional (PKWT).",
-  },
-  {
-    title: "Mentorship & Pengembangan",
-    desc: "Mendapatkan bimbingan langsung dari tim manajemen inti, fasilitas sertifikasi internal, serta lingkungan kerja yang mendukung kesejahteraan mental (mental wellbeing culture).",
-  },
+const specialNotes = [
+  "Memberikan prioritas khusus pada pengerjaan proyek ke tahap awal dan berkomitmen tidak mengganggu ritme kerja tim (khusus bagi pelamar yang memiliki pekerjaan di tempat lain).",
 ];
 
 const timeline = [
@@ -528,30 +556,23 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
 
-          {/* Catatan & Benefit Eksklusif */}
-          <div className="mt-10 pt-8 border-t border-slate-100">
-            <div className="rounded-2xl bg-[#BCF2F6]/35 border border-[#A0DEFF] p-5">
-              <div className="flex items-center gap-2 mb-3.5">
+            {/* Catatan Khusus di bawah General Requirements */}
+            <div className="mt-6 rounded-2xl bg-[#BCF2F6]/35 border border-[#A0DEFF] p-4">
+              <div className="flex items-center gap-2 mb-2.5">
                 <Award className="w-4 h-4 text-[#69BEEF]" />
                 <h3 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#69BEEF]">
-                  Catatan &amp; Benefit Eksklusif
+                  Catatan Khusus
                 </h3>
               </div>
-              <div className="space-y-4 text-[13px] text-slate-700 leading-relaxed">
-                {exclusiveBenefits.map((benefit) => (
-                  <div
-                    key={benefit.title}
-                    className="border-l-2 border-[#69BEEF] pl-3.5"
-                  >
-                    <p className="font-[family-name:var(--font-poppins)] font-semibold text-[#232323]">
-                      {benefit.title}
-                    </p>
-                    <p className="mt-1 text-slate-600">{benefit.desc}</p>
-                  </div>
+              <ul className="space-y-2 text-[13px] text-slate-700 leading-relaxed">
+                {specialNotes.map((note) => (
+                  <li key={note} className="flex items-start gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
+                    <span>{note}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
 
@@ -782,11 +803,21 @@ export default function Home() {
 
           <div className="mt-8 border-l-2 border-[#69BEEF] pl-5">
             <h3 className="text-base font-[family-name:var(--font-poppins)] font-semibold text-white">
-              Project-Based
+              Pre Investment: Project-Based
             </h3>
             <p className="mt-2 text-sm text-white/75 leading-relaxed">
-              Project-based (bukan gaji bulanan). Bagi hasil di akhir proyek.
-              Besaran bagi hasil berdasarkan performa &amp; kontribusi nyata.
+              Project-based: bukan gaji bulanan tetapi bagi hasil di akhir proyek.
+              Besaran bagi hasil berdasarkan kontribusi nyata.
+            </p>
+          </div>
+
+          <div className="mt-7 border-l-2 border-[#A0DEFF] pl-5">
+            <h3 className="text-base font-[family-name:var(--font-poppins)] font-semibold text-white">
+              Pasca Investment: PKWT
+            </h3>
+            <p className="mt-2 text-sm text-white/75 leading-relaxed">
+              PKWT dengan gajih dan tunjangan lengkap sesuai standar kerja dengan
+              standar UMR Jakarta Selatan
             </p>
           </div>
 
