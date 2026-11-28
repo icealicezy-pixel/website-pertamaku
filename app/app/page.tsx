@@ -75,7 +75,7 @@ const divisions: DivisionItem[] = [
       "Admin & Revenue Sharing: Mengelola administrasi penjadwalan mitra dan memverifikasi data sesi agar proses revenue sharing (bagi hasil) berjalan akurat dan tepat waktu.",
     ],
     requirements: [
-      "Wanita, usia maksimal 25 tahun (sesuai mandat CEO).",
+      "Wanita, usia maksimal 25 tahun.",
       "Pendidikan minimal S1 Psikologi (untuk memahami latar belakang mitra) atau jurusan komunikasi/manajemen dengan peminatan SDM/kemitraan.",
       "Memiliki pengalaman kerja riil 1–2 tahun (masuk kategori Junior Professional) dalam bidang partnership, talent acquisition, atau community relations.",
       "Memiliki empati tinggi, kemampuan komunikasi asertif, dan ketelitian administratif yang kuat.",
