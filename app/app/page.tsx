@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Briefcase,
   PenTool,
@@ -16,7 +16,7 @@ import {
   Zap,
   Globe,
   BrainCircuit,
-  ArrowDown,
+  ChevronDown,
   Award,
   Stethoscope,
   Megaphone,
@@ -415,11 +415,10 @@ const timeline = [
 ];
 
 export default function Home() {
-  const scrollToDivision = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const [openDivisionId, setOpenDivisionId] = useState<string | null>(null);
+
+  const toggleDivision = (id: string) => {
+    setOpenDivisionId((prev) => (prev === id ? null : id));
   };
 
   return (
@@ -437,7 +436,7 @@ export default function Home() {
         className="max-w-md mx-auto min-h-screen overflow-hidden"
       >
         {/* HERO & OPEN POSITIONS SECTION */}
-        <header className="px-6 pt-12 pb-12 border-b border-slate-100">
+        <header className="px-6 pt-12 pb-12">
           {/* Badge Top */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F4F2] border border-slate-200/60 text-[11px] font-[family-name:var(--font-poppins)] font-semibold tracking-widest uppercase text-[#232323]/75">
             <span className="w-2 h-2 rounded-full bg-[#69BEEF]" />
@@ -542,183 +541,209 @@ export default function Home() {
             </div>
           </div>
 
-          {/* OPEN POSITIONS */}
-          <div className="mt-14 pt-10 border-t border-slate-100">
+          {/* OPEN POSITIONS (ACCORDION / KERTAS LIPAT RINGKAS) */}
+          <div id="divisi" className="mt-14 pt-10 border-t border-slate-100">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-[11px] font-[family-name:var(--font-poppins)] font-semibold tracking-widest uppercase text-[#232323]">
                 OPEN POSITIONS
               </h2>
-              <span className="text-xs text-slate-400">Scroll or Tap</span>
+              <span className="text-xs text-slate-400">Tap untuk rincian</span>
             </div>
 
             <div className="space-y-3">
-              {divisions.map((div) => (
-                <button
-                  key={div.id}
-                  type="button"
-                  onClick={() => scrollToDivision(div.id)}
-                  className="w-full text-left rounded-2xl bg-[#F7F4F2]/75 hover:bg-[#A0DEFF]/20 border border-slate-100 p-4 flex items-center justify-between gap-3 transition group cursor-pointer"
-                >
-                  <div>
-                    <h3 className="font-[family-name:var(--font-poppins)] font-semibold text-[#232323] group-hover:text-[#69BEEF] text-[15px] transition">
-                      {div.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-slate-500">
-                      {div.shortDesc}
-                    </p>
+              {divisions.map((div) => {
+                const IconComponent = div.icon;
+                const isOpen = openDivisionId === div.id;
+
+                return (
+                  <div
+                    key={div.id}
+                    id={div.id}
+                    className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                      isOpen
+                        ? "bg-white border-[#69BEEF]/60 shadow-sm"
+                        : "bg-[#F7F4F2]/75 hover:bg-[#A0DEFF]/20 border-slate-100"
+                    }`}
+                  >
+                    {/* Header Kartu Ringkas (Selalu Tampil) */}
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleDivision(div.id)}
+                      className="w-full text-left p-4 flex items-center justify-between gap-3 group cursor-pointer"
+                    >
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition ${
+                            isOpen
+                              ? "bg-[#69BEEF] text-white"
+                              : "bg-[#BCF2F6]/60 text-[#69BEEF]"
+                          }`}
+                        >
+                          <IconComponent className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <h3
+                            className={`font-[family-name:var(--font-poppins)] font-semibold text-[15px] transition ${
+                              isOpen
+                                ? "text-[#69BEEF]"
+                                : "text-[#232323] group-hover:text-[#69BEEF]"
+                            }`}
+                          >
+                            {div.title}
+                          </h3>
+                          <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+                            {div.shortDesc}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div
+                        className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                          isOpen
+                            ? "bg-[#69BEEF]/10 border-[#69BEEF]/40 text-[#69BEEF] rotate-180"
+                            : "bg-white border-slate-100 text-slate-400 group-hover:text-[#69BEEF] group-hover:border-[#69BEEF]/40"
+                        }`}
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </div>
+                    </button>
+
+                    {/* Rincian Divisi (Terlipat / Tersembunyi Secara Default) */}
+                    {isOpen && (
+                      <div className="px-4 pb-6 pt-3 border-t border-slate-100 bg-white">
+                        <p className="text-[14px] font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
+                          {div.quote}
+                        </p>
+
+                        {/* Tanggung Jawab / Fokus Peran */}
+                        <div className="mt-5">
+                          <div className="flex items-center gap-2.5 mb-2.5">
+                            <span className="w-1 h-4 bg-[#69BEEF] rounded-full" />
+                            <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
+                              {div.respLabel || "TANGGUNG JAWAB"}
+                            </h4>
+                          </div>
+                          <ul className="space-y-2 text-slate-600 text-[13.5px] leading-relaxed">
+                            {div.responsibilities.map((item) => (
+                              <li key={item} className="flex items-start gap-2.5">
+                                <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 shrink-0" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Card Kriteria Wajib & AI Workflow */}
+                        <div className="mt-5 rounded-2xl bg-[#F7F4F2]/75 border border-slate-100 p-4">
+                          <div className="flex items-center gap-2 mb-3">
+                            <CheckCircle2 className="w-4 h-4 text-[#232323]" />
+                            <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
+                              {div.reqLabel || "KRITERIA WAJIB"}
+                            </h4>
+                          </div>
+                          <ul className="space-y-2.5 text-[#232323]/85 text-[13.5px] leading-relaxed">
+                            {div.requirements.map((req) => (
+                              <li key={req} className="flex items-start gap-2.5">
+                                <CheckCircle2 className="w-4 h-4 text-[#69BEEF] mt-0.5 shrink-0" />
+                                <span>{req}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          {div.aiWorkflow && div.aiWorkflow.length > 0 && (
+                            <>
+                              <hr className="my-4 border-slate-200/70" />
+
+                              <div className="flex items-center gap-2 mb-2.5">
+                                <Sparkles className="w-4 h-4 text-slate-500" />
+                                <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
+                                  AI WORKFLOW
+                                </h4>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                {div.aiWorkflow.map((tag) => (
+                                  <span
+                                    key={tag}
+                                    className="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-xs font-normal text-slate-600"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                            </>
+                          )}
+                        </div>
+
+                        {/* Sub-Kategori / Jalur Peran (Khusus Divisi dengan Jalur Rinci) */}
+                        {div.subSections && div.subSections.length > 0 && (
+                          <div className="mt-5 space-y-3.5">
+                            {div.subSections.map((sub) => (
+                              <div
+                                key={sub.heading}
+                                className="rounded-2xl bg-[#F7F4F2]/60 border border-slate-200/70 p-4"
+                              >
+                                <h4 className="text-[13.5px] font-[family-name:var(--font-poppins)] font-bold text-[#232323]">
+                                  {sub.heading}
+                                </h4>
+                                {sub.quote && (
+                                  <p className="mt-1 text-xs font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
+                                    {sub.quote}
+                                  </p>
+                                )}
+                                <ul className="mt-2.5 space-y-2 text-[13px] text-slate-600 leading-relaxed">
+                                  {sub.items.map((pt) => (
+                                    <li
+                                      key={pt}
+                                      className="flex items-start gap-2.5"
+                                    >
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
+                                      <span>{pt}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Catatan Khusus Divisi (Jika Ada) */}
+                        {div.noteBox && (
+                          <div className="mt-5 rounded-2xl bg-[#BCF2F6]/35 border border-[#A0DEFF] p-4">
+                            <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#69BEEF]">
+                              {div.noteBox.title}
+                            </h4>
+                            <p className="mt-2 text-[13px] text-slate-700 leading-relaxed">
+                              {div.noteBox.body}
+                            </p>
+                            <p className="mt-2 text-[12px] italic text-slate-600 leading-relaxed">
+                              {div.noteBox.reason}
+                            </p>
+                          </div>
+                        )}
+
+                        {/* Nilai Tambah */}
+                        <div className="mt-5">
+                          <div className="flex items-center gap-2 mb-2">
+                            <PlusCircle className="w-4 h-4 text-slate-500" />
+                            <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
+                              NILAI TAMBAH
+                            </h4>
+                          </div>
+                          <ul className="space-y-1.5 text-[13px] italic text-slate-500">
+                            {div.plusPoints.map((plus) => (
+                              <li key={plus}>+ {plus}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <div className="w-9 h-9 rounded-full bg-white border border-slate-100 flex items-center justify-center text-slate-400 group-hover:text-[#69BEEF] group-hover:border-[#69BEEF]/40 shrink-0 transition">
-                    <ArrowDown className="w-4 h-4" />
-                  </div>
-                </button>
-              ))}
+                );
+              })}
             </div>
           </div>
         </header>
-
-        {/* DIVISIONS DETAIL SECTION */}
-        <main id="divisi" className="px-6 divide-y divide-slate-100">
-          {divisions.map((div) => {
-            const IconComponent = div.icon;
-            return (
-              <section key={div.id} id={div.id} className="py-12 scroll-mt-4">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#BCF2F6]/50 flex items-center justify-center text-[#69BEEF]">
-                    <IconComponent className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-widest uppercase text-slate-400">
-                    DIVISION
-                  </span>
-                </div>
-
-                <h2 className="text-2xl font-[family-name:var(--font-poppins)] font-bold text-[#232323]">
-                  {div.title}
-                </h2>
-                <p className="mt-1.5 text-[15px] font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
-                  {div.quote}
-                </p>
-
-                {/* Tanggung Jawab / Fokus Peran */}
-                <div className="mt-7">
-                  <div className="flex items-center gap-2.5 mb-3">
-                    <span className="w-1 h-4 bg-[#69BEEF] rounded-full" />
-                    <h3 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
-                      {div.respLabel || "TANGGUNG JAWAB"}
-                    </h3>
-                  </div>
-                  <ul className="space-y-2.5 text-slate-600 text-[14px] leading-relaxed">
-                    {div.responsibilities.map((item) => (
-                      <li key={item} className="flex items-start gap-3">
-                        <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Card Kriteria Wajib & AI Workflow */}
-                <div className="mt-7 rounded-2xl bg-[#F7F4F2]/75 border border-slate-100 p-5">
-                  <div className="flex items-center gap-2 mb-4">
-                    <CheckCircle2 className="w-4 h-4 text-[#232323]" />
-                    <h3 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
-                      {div.reqLabel || "KRITERIA WAJIB"}
-                    </h3>
-                  </div>
-                  <ul className="space-y-3 text-[#232323]/85 text-[14px] leading-relaxed">
-                    {div.requirements.map((req) => (
-                      <li key={req} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#69BEEF] mt-0.5 shrink-0" />
-                        <span>{req}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {div.aiWorkflow && div.aiWorkflow.length > 0 && (
-                    <>
-                      <hr className="my-5 border-slate-200/70" />
-
-                      <div className="flex items-center gap-2 mb-3">
-                        <Sparkles className="w-4 h-4 text-slate-500" />
-                        <h3 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
-                          AI WORKFLOW
-                        </h3>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {div.aiWorkflow.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-xs font-normal text-slate-600"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-
-                {/* Sub-Kategori / Jalur Peran (Khusus Divisi dengan Jalur Rinci) */}
-                {div.subSections && div.subSections.length > 0 && (
-                  <div className="mt-7 space-y-4">
-                    {div.subSections.map((sub) => (
-                      <div
-                        key={sub.heading}
-                        className="rounded-2xl bg-[#F7F4F2]/60 border border-slate-200/70 p-5"
-                      >
-                        <h3 className="text-sm font-[family-name:var(--font-poppins)] font-bold text-[#232323]">
-                          {sub.heading}
-                        </h3>
-                        {sub.quote && (
-                          <p className="mt-1 text-xs font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
-                            {sub.quote}
-                          </p>
-                        )}
-                        <ul className="mt-3 space-y-2 text-[13px] text-slate-600 leading-relaxed">
-                          {sub.items.map((pt) => (
-                            <li key={pt} className="flex items-start gap-2.5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
-                              <span>{pt}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Catatan Khusus Divisi (Jika Ada) */}
-                {div.noteBox && (
-                  <div className="mt-6 rounded-2xl bg-[#BCF2F6]/35 border border-[#A0DEFF] p-5">
-                    <h3 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#69BEEF]">
-                      {div.noteBox.title}
-                    </h3>
-                    <p className="mt-2 text-[13px] text-slate-700 leading-relaxed">
-                      {div.noteBox.body}
-                    </p>
-                    <p className="mt-2.5 text-[12px] italic text-slate-600 leading-relaxed">
-                      {div.noteBox.reason}
-                    </p>
-                  </div>
-                )}
-
-                {/* Nilai Tambah */}
-                <div className="mt-6">
-                  <div className="flex items-center gap-2 mb-2.5">
-                    <PlusCircle className="w-4 h-4 text-slate-500" />
-                    <h3 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
-                      NILAI TAMBAH
-                    </h3>
-                  </div>
-                  <ul className="space-y-1.5 text-[13px] italic text-slate-500">
-                    {div.plusPoints.map((plus) => (
-                      <li key={plus}>+ {plus}</li>
-                    ))}
-                  </ul>
-                </div>
-              </section>
-            );
-          })}
-        </main>
 
         {/* BENEFITS & COMPENSATION (CHARCOAL #232323 PENUH DI DALAM KOLOM KARTU) */}
         <section
