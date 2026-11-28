@@ -178,7 +178,7 @@ const divisions: DivisionItem[] = [
   {
     id: "marketing-brand-community",
     title: "Marketing, Brand & Community",
-    shortDesc: "Akuisisi pengguna & mitra, identitas brand, dan komunitas",
+    shortDesc: "Akuisisi Pengguna & Mitra, Identitas Brand, dan Komunitas",
     quote:
       '"Menggerakkan pertumbuhan akuisisi pengguna dan mitra, menjaga konsistensi identitas brand, serta membangun ruang komunitas yang suportif"',
     icon: Megaphone,
@@ -199,7 +199,7 @@ const divisions: DivisionItem[] = [
   {
     id: "service-operation",
     title: "Service Operation",
-    shortDesc: "Kelancaran operasional harian, penjadwalan, dan kualitas layanan",
+    shortDesc: "Kelancaran Operasional Harian, Penjadwalan, dan Kualitas Layanan",
     quote:
       '"Menjaga kelancaran operasional layanan harian, koordinasi session/program, serta kualitas pengalaman pengguna dan mitra"',
     icon: Settings,
@@ -220,7 +220,7 @@ const divisions: DivisionItem[] = [
   {
     id: "product-program-development",
     title: "Product & Program Development",
-    shortDesc: "Perancangan produk digital dan program layanan berdampak",
+    shortDesc: "Perancangan Produk Digital dan Program Layanan Berdampak",
     quote:
       '"Merancang, mengembangkan, dan menyempurnakan produk digital serta program layanan kesehatan mental BetterLife"',
     icon: Layers,
@@ -240,8 +240,8 @@ const divisions: DivisionItem[] = [
   },
   {
     id: "admin-bisnis",
-    title: "Admin Bisnis",
-    shortDesc: "Struktur, dokumen, dan kesiapan investor",
+    title: "Business Administration",
+    shortDesc: "Struktur, Dokumen, dan Kesiapan Investor",
     quote: '"Struktur, dokumen, dan kesiapan investor"',
     icon: Briefcase,
     responsibilities: [
@@ -267,8 +267,8 @@ const divisions: DivisionItem[] = [
   },
   {
     id: "tim-design",
-    title: "Tim Design",
-    shortDesc: "Visual story & clarity of idea",
+    title: "Design Team",
+    shortDesc: "Cerita Visual dan Kejelasan Ide",
     quote: '"Visual story & clarity of idea"',
     icon: PenTool,
     responsibilities: [
@@ -296,7 +296,7 @@ const divisions: DivisionItem[] = [
   {
     id: "finance",
     title: "Finance",
-    shortDesc: "Angka masuk akal & investor-friendly",
+    shortDesc: "Angka Masuk Akal dan Ramah Investor",
     quote: '"Angka masuk akal & investor-friendly"',
     icon: PieChart,
     responsibilities: [
@@ -319,7 +319,7 @@ const divisions: DivisionItem[] = [
   {
     id: "business-strategy",
     title: "Business Strategy",
-    shortDesc: "Validasi kelayakan & skalabilitas ide",
+    shortDesc: "Validasi Kelayakan dan Skalabilitas Ide",
     quote: '"Validasi kelayakan & skalabilitas ide"',
     icon: TrendingUp,
     responsibilities: [
@@ -347,7 +347,7 @@ const divisions: DivisionItem[] = [
   {
     id: "system-it",
     title: "System IT",
-    shortDesc: "MVP Development & Technical Foundation",
+    shortDesc: "Pengembangan MVP dan Fondasi Teknis",
     quote: '"MVP Development & Technical Foundation"',
     icon: Terminal,
     responsibilities: [
@@ -375,7 +375,7 @@ const divisions: DivisionItem[] = [
   {
     id: "legal-compliance",
     title: "Legal & Corporate Compliance",
-    shortDesc: "Kontrak, kepatuhan hukum, dan tata kelola",
+    shortDesc: "Kontrak, Kepatuhan Hukum, dan Tata Kelola",
     quote: '"Kontrak, kepatuhan hukum, dan tata kelola"',
     icon: ShieldCheck,
     respLabel: "FOKUS PERAN",
