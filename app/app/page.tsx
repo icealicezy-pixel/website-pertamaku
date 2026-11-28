@@ -18,7 +18,6 @@ import {
   BrainCircuit,
   ChevronDown,
   Award,
-  Stethoscope,
   Megaphone,
   Settings,
   Layers,
@@ -54,21 +53,24 @@ interface DivisionItem {
 
 const divisions: DivisionItem[] = [
   {
-    id: "betterlife-expert-partner",
-    title: "BetterLife Expert Partner",
-    shortDesc: "Expertise over Age • Konsultan, Psikolog Klinis & Wellness Coach",
+    id: "expert-partner-relations-qa",
+    title: "Expert Partner Relations & Quality Assurance",
+    shortDesc: "Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan",
     quote:
-      '"Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal"',
-    icon: Stethoscope,
-    respLabel: "JOBDESK INTI (SEMUA KATEGORI PARTNER)",
-    reqLabel: "KEBIJAKAN UMUM & KRITERIA WAJIB",
+      '"Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan • Prinsip Expertise over Age"',
+    icon: ShieldCheck,
+    respLabel: "TANGGUNG JAWAB & JOBDESK INTI PARTNER",
+    reqLabel: "KRITERIA WAJIB & KEBIJAKAN UMUM",
     responsibilities: [
+      "Mengelola hubungan kemitraan, onboarding, dan koordinasi rutin bersama para Expert Partner.",
+      "Memastikan standar mutu layanan, kelengkapan dokumentasi sesi, serta kepatuhan SOP dan etika profesi berjalan konsisten.",
+      "Melakukan evaluasi berkala terhadap kualitas pelaksanaan sesi/program serta tindak lanjut umpan balik klien dan mitra.",
       "Melaksanakan sesi/program sesuai penugasan BTC (paket Weekly Reset, Monthly Recovery, Monthly Growth, Transformation) dan/atau program BTB (Starter, Growth, Strategic—online, offline, maupun hybrid).",
       "Menyusun catatan sesi, action plan/rekomendasi, serta evaluasi perkembangan klien sesuai format/SOP BetterLife.",
       "Mengikuti onboarding, lisensi/standarisasi internal BetterLife, supervisi/pengembangan kompetensi, serta tinjauan kinerja berkala.",
     ],
     requirements: [
-      "Prinsip Expertise over Age: penilaian berbasis jam terbang praktik, rekam jejak penanganan kasus/program, etika profesi, dan standar mutu BetterLife—bukan usia biologis.",
+      "Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal: penilaian berbasis jam terbang praktik, rekam jejak penanganan kasus/program, etika profesi, dan standar mutu BetterLife—bukan usia biologis.",
       "Rekam Jejak & Jam Terbang Terverifikasi: Memiliki bukti pengalaman praktik nyata, portofolio klien/program, serta jam terbang yang terukur sesuai jenjang grading (Associate, Professional, Senior, Principal).",
       "Kepatuhan Etik & Kerahasiaan: Mematuhi kode etik profesi, menjaga keamanan emosional pengguna, dan melindungi kerahasiaan data klien/perusahaan.",
       "Standar Operasional & Kualitas: Menggunakan mekanisme resmi BetterLife (jadwal, dokumentasi, pelaporan, dan auto matching berbasis asesmen) serta memenuhi target mutu layanan (ketepatan jadwal, respons, dan evaluasi).",
@@ -129,36 +131,16 @@ const divisions: DivisionItem[] = [
         ],
       },
     ],
-    plusPoints: [
-      "Memiliki pengalaman di bidang Yoga/Meditasi lebih diminati dan menjadi nilai plus (khususnya pada jalur Wellness Coach)",
-      "Jenjang grading terstruktur: Associate, Professional, Senior, dan Principal",
-    ],
     noteBox: {
       title: "Catatan Oprek Tahap Awal (Expert Partner)",
       body: "Skema bagi hasil, tarif penugasan, dan insentif khusus diterapkan secara transparan berdasarkan hasil evaluasi seleksi, kategori keahlian/grading, serta jenis layanan atau paket proyek, dan akan dijelaskan secara rinci pada tahap interview/onboarding.",
       reason:
         "Alasan singkat: Mengunci ekspektasi sejak awal bahwa angka pasti ditentukan setelah evaluasi dan pemetaan peran, sehingga mencegah pertanyaan berulang soal nominal/persentase di kolom komentar atau DM saat oprek masih berjalan.",
     },
-  },
-  {
-    id: "expert-partner-relations-qa",
-    title: "Expert Partner Relations & Quality Assurance",
-    shortDesc: "Kemitraan ahli, standarisasi mutu, dan kepatuhan layanan",
-    quote: '"Kemitraan ahli, standarisasi mutu, dan kepatuhan layanan"',
-    icon: ShieldCheck,
-    responsibilities: [
-      "Mengelola hubungan kemitraan, onboarding, dan koordinasi rutin bersama para Expert Partner.",
-      "Memastikan standar mutu layanan, kelengkapan dokumentasi sesi, serta kepatuhan SOP dan etika profesi berjalan konsisten.",
-      "Melakukan evaluasi berkala terhadap kualitas pelaksanaan sesi/program serta tindak lanjut umpan balik klien dan mitra.",
-    ],
-    requirements: [
-      "Komunikatif, terstruktur, dan peka terhadap etika serta standar mutu layanan kesehatan mental.",
-      "Mampu mengelola koordinasi multi-pihak dan dokumentasi penugasan secara rapi dan tepat waktu.",
-      "Berorientasi pada kualitas proses dan perbaikan berkelanjutan.",
-    ],
     plusPoints: [
-      "Berpengalaman dalam partner relations, quality assurance, atau pengelolaan program layanan/komunitas",
-      "Terbiasa menyusun checklist kualitas, evaluasi, dan alur koordinasi mitra",
+      "Memiliki pengalaman di bidang Yoga/Meditasi lebih diminati dan menjadi nilai plus (khususnya pada jalur Wellness Coach)",
+      "Berpengalaman dalam partner relations, quality assurance, atau pengelolaan program layanan/komunitas serta terbiasa menyusun checklist kualitas dan evaluasi mitra",
+      "Jenjang grading terstruktur: Associate, Professional, Senior, dan Principal",
     ],
   },
   {
