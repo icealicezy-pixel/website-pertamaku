@@ -104,7 +104,7 @@ const divisions: DivisionItem[] = [
     ],
     subSections: [
       {
-        heading: "2. Psikolog S1 (Konsultan)",
+        heading: "1. Psikolog S1 (Konsultan)",
         focus:
           "Fokus: Konseling non-klinis, edukasi psikologis, asesmen/pemetaan awal non-patologis, serta pendampingan penyesuaian hidup, karier, dan produktivitas.",
         groups: [
@@ -127,7 +127,7 @@ const divisions: DivisionItem[] = [
         ],
       },
       {
-        heading: "3. Psikolog Klinis",
+        heading: "2. Psikolog Klinis",
         focus:
           "Fokus: Asesmen psikologis mendalam, penanganan kondisi klinis/emosional yang lebih kompleks, intervensi klinis, serta supervisi/penanganan kasus berisiko tinggi.",
         groups: [
@@ -150,7 +150,7 @@ const divisions: DivisionItem[] = [
         ],
       },
       {
-        heading: "4. Wellness Coach",
+        heading: "3. Wellness Coach",
         focus:
           "Fokus: Perubahan perilaku berkelanjutan (behavior change), pembentukan kebiasaan sehat, manajemen produktivitas, transisi/arah karier, dan holistic wellbeing.",
         groups: [
