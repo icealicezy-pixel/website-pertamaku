@@ -65,8 +65,8 @@ const divisions: DivisionItem[] = [
     quote:
       '"SPESIFIKASI TANGGUNG JAWAB & KRITERIA — Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan"',
     icon: ShieldCheck,
-    respLabel: "TANGGUNG JAWAB UTAMA (WHAT YOU DO)",
-    reqLabel: "KRITERIA WAJIB (MUST HAVE)",
+    respLabel: "TANGGUNG JAWAB UTAMA",
+    reqLabel: "KRITERIA WAJIB",
     responsibilities: [
       "Scouting & Onboarding: Melakukan mapping, pendekatan, dan seleksi ketat terhadap Psikolog Klinis dan Life Coach potensial yang berintegritas dan memiliki taksu dalam bidangnya.",
       "Kepatuhan & Kontrak: Memastikan seluruh mitra melengkapi dokumen legalitas (SIP/sertifikasi) dan menandatangani Perjanjian Kerja Sama (PKS) yang sah dan sesuai standar.",
@@ -75,9 +75,8 @@ const divisions: DivisionItem[] = [
       "Admin & Revenue Sharing: Mengelola administrasi penjadwalan mitra dan memverifikasi data sesi agar proses revenue sharing (bagi hasil) berjalan akurat dan tepat waktu.",
     ],
     requirements: [
-      "Wanita, usia maksimal 25 tahun.",
       "Pendidikan minimal S1 Psikologi (untuk memahami latar belakang mitra) atau jurusan komunikasi/manajemen dengan peminatan SDM/kemitraan.",
-      "Memiliki pengalaman kerja riil 1–2 tahun (masuk kategori Junior Professional) dalam bidang partnership, talent acquisition, atau community relations.",
+      "Memiliki pengalaman kerja riil 1–2 tahun dalam bidang partnership, talent acquisition, atau community relations.",
       "Memiliki empati tinggi, kemampuan komunikasi asertif, dan ketelitian administratif yang kuat.",
     ],
     plusPoints: [
