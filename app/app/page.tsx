@@ -41,8 +41,8 @@ interface DivisionSubSection {
 interface DivisionItem {
   id: string;
   title: string;
-  shortDesc: string;
-  quote: string;
+  shortDesc?: string;
+  quote?: string;
   icon: React.ComponentType<{ className?: string }>;
   respLabel?: string;
   reqLabel?: string;
@@ -65,18 +65,19 @@ const divisions: DivisionItem[] = [
     quote:
       '"SPESIFIKASI TANGGUNG JAWAB & KRITERIA — Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan"',
     icon: ShieldCheck,
-    respLabel: "TANGGUNG JAWAB UTAMA",
-    reqLabel: "KRITERIA WAJIB",
+    respLabel: "TANGGUNG JAWAB UTAMA (WHAT YOU DO)",
+    reqLabel: "KRITERIA WAJIB (MUST HAVE)",
     responsibilities: [
-      "Scouting & Onboarding: Melakukan mapping, pendekatan, dan seleksi ketat terhadap Psikolog Klinis dan Life Coach potensial yang berintegritas dan memiliki taksu dalam bidangnya.",
+      "Scouting & Onboarding: Melakukan mapping, pendekatan, dan seleksi ketat terhadap Psikolog Klinis dan Life Coach potensial yang berintegritas dan memiliki keahlian dalam bidangnya.",
       "Kepatuhan & Kontrak: Memastikan seluruh mitra melengkapi dokumen legalitas (SIP/sertifikasi) dan menandatangani Perjanjian Kerja Sama (PKS) yang sah dan sesuai standar.",
       "Relationship Management: Menjadi titik kontak utama bagi mitra ahli, membangun komunikasi yang suportif dan profesional.",
       "Performance & Quality Control: Memantau kepatuhan jadwal, standar layanan, dan efektivitas sesi (berdasarkan feedback pengguna dan data AI) untuk menjaga kualitas tinggi yang dijanjikan BetterLife.",
       "Admin & Revenue Sharing: Mengelola administrasi penjadwalan mitra dan memverifikasi data sesi agar proses revenue sharing (bagi hasil) berjalan akurat dan tepat waktu.",
     ],
     requirements: [
+      "Wanita, usia maksimal 25 tahun (sesuai mandat CEO).",
       "Pendidikan minimal S1 Psikologi (untuk memahami latar belakang mitra) atau jurusan komunikasi/manajemen dengan peminatan SDM/kemitraan.",
-      "Memiliki pengalaman kerja riil 1–2 tahun dalam bidang partnership, talent acquisition, atau community relations.",
+      "Memiliki pengalaman kerja riil 1–2 tahun (masuk kategori Junior Professional) dalam bidang partnership, talent acquisition, atau community relations.",
       "Memiliki empati tinggi, kemampuan komunikasi asertif, dan ketelitian administratif yang kuat.",
     ],
     plusPoints: [
@@ -88,9 +89,6 @@ const divisions: DivisionItem[] = [
   {
     id: "expert-partner",
     title: "Expert Partner",
-    shortDesc: "Kemitraan Ahli Klinis, Konsultan & Wellness Coach",
-    quote:
-      '"Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal"',
     icon: Users,
     respLabel: "JOBDESK INTI (SEMUA KATEGORI PARTNER)",
     reqLabel: "KEBIJAKAN UMUM & KRITERIA WAJIB",
@@ -445,7 +443,7 @@ const generalRequirements = [
 ];
 
 const specialNotes = [
-  "Memberikan prioritas khusus pada pengerjaan proyek ke tahap awal dan berkomitmen tidak mengganggu ritme kerja tim (khusus bagi pelamar yang memiliki pekerjaan di tempat lain).",
+  "Berkomitmen untuk memberi prioritas khusus pada Proyek Kesehatan Mental yang sedang digarap (khusus bagi kandidat yang memiliki pekerjaan di tempat lain)",
 ];
 
 const timeline = [
@@ -626,9 +624,11 @@ export default function Home() {
                           >
                             {div.title}
                           </h3>
-                          <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                            {div.shortDesc}
-                          </p>
+                          {div.shortDesc && (
+                            <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+                              {div.shortDesc}
+                            </p>
+                          )}
                         </div>
                       </div>
 
@@ -646,12 +646,14 @@ export default function Home() {
                     {/* Rincian Divisi (Terlipat / Tersembunyi Secara Default) */}
                     {isOpen && (
                       <div className="px-4 pb-6 pt-3 border-t border-slate-100 bg-white">
-                        <p className="text-[14px] font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
-                          {div.quote}
-                        </p>
+                        {div.quote && (
+                          <p className="text-[14px] font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
+                            {div.quote}
+                          </p>
+                        )}
 
                         {/* Tanggung Jawab / Fokus Peran */}
-                        <div className="mt-5">
+                        <div className={div.quote ? "mt-5" : "mt-1"}>
                           <div className="flex items-center gap-2.5 mb-2.5">
                             <span className="w-1 h-4 bg-[#69BEEF] rounded-full" />
                             <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
@@ -816,7 +818,7 @@ export default function Home() {
             </h3>
             <p className="mt-2 text-sm text-white/75 leading-relaxed">
               PKWT dengan gajih dan tunjangan lengkap sesuai standar kerja dengan
-              standar UMR Jakarta Selatan.
+              standar UMR Jakarta Selatan
             </p>
           </div>
 
