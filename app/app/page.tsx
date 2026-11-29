@@ -53,7 +53,7 @@ interface DivisionItem {
   subSections?: DivisionSubSection[];
   noteBox?: {
     title: string;
-    body: string;
+    items: string[];
   };
 }
 
@@ -104,7 +104,7 @@ const divisions: DivisionItem[] = [
     ],
     subSections: [
       {
-        heading: "1. Psikolog S1 (Konsultan)",
+        heading: "2. Psikolog S1 (Konsultan)",
         focus:
           "Fokus: Konseling non-klinis, edukasi psikologis, asesmen/pemetaan awal non-patologis, serta pendampingan penyesuaian hidup, karier, dan produktivitas.",
         groups: [
@@ -127,7 +127,7 @@ const divisions: DivisionItem[] = [
         ],
       },
       {
-        heading: "2. Psikolog Klinis",
+        heading: "3. Psikolog Klinis",
         focus:
           "Fokus: Asesmen psikologis mendalam, penanganan kondisi klinis/emosional yang lebih kompleks, intervensi klinis, serta supervisi/penanganan kasus berisiko tinggi.",
         groups: [
@@ -150,7 +150,7 @@ const divisions: DivisionItem[] = [
         ],
       },
       {
-        heading: "3. Wellness Coach",
+        heading: "4. Wellness Coach",
         focus:
           "Fokus: Perubahan perilaku berkelanjutan (behavior change), pembentukan kebiasaan sehat, manajemen produktivitas, transisi/arah karier, dan holistic wellbeing.",
         groups: [
@@ -176,7 +176,9 @@ const divisions: DivisionItem[] = [
     ],
     noteBox: {
       title: "Catatan Oprek Tahap Awal (Expert Partner)",
-      body: "*Skema bagi hasil, tarif penugasan, dan insentif khusus diterapkan secara transparan berdasarkan hasil evaluasi seleksi, kategori keahlian/grading, serta jenis layanan atau paket proyek, dan akan dijelaskan secara rinci pada tahap interview/onboarding.",
+      items: [
+        "Skema bagi hasil, tarif penugasan, dan insentif khusus diterapkan secara transparan berdasarkan hasil evaluasi seleksi, kategori keahlian/grading, serta jenis layanan atau paket proyek, dan akan dijelaskan secara rinci pada tahap interview/onboarding.",
+      ],
     },
     plusPoints: [
       "Memiliki pengalaman di bidang Yoga/Meditasi lebih diminati dan menjadi nilai plus",
@@ -738,9 +740,17 @@ export default function Home() {
                             <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#69BEEF]">
                               {div.noteBox.title}
                             </h4>
-                            <p className="mt-2 text-[13px] text-slate-700 leading-relaxed">
-                              {div.noteBox.body}
-                            </p>
+                            <ul className="mt-2 space-y-1.5 text-[13px] text-slate-700 leading-relaxed">
+                              {div.noteBox.items.map((noteItem) => (
+                                <li
+                                  key={noteItem}
+                                  className="flex items-start gap-2.5"
+                                >
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
+                                  <span>{noteItem}</span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
                         )}
 
