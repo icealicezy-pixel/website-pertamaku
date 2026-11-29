@@ -87,6 +87,7 @@ const divisions: DivisionItem[] = [
   {
     id: "expert-partner",
     title: "Expert Partner",
+    shortDesc: "Praktisi Ahli untuk Sesi Individu, Perusahaan, dan Program",
     icon: Users,
     respLabel: "JOBDESK INTI (SEMUA KATEGORI PARTNER)",
     reqLabel: "KEBIJAKAN UMUM & KRITERIA WAJIB",
