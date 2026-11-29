@@ -61,7 +61,7 @@ const divisions: DivisionItem[] = [
   {
     id: "partner-relations-qa",
     title: "Partner Relations & Quality Assurance",
-    shortDesc: "Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan",
+    shortDesc: "Standarisasi Mutu dan Kepatuhan Layanan",
     quote: '"SPESIFIKASI TANGGUNG JAWAB & KRITERIA"',
     icon: ShieldCheck,
     respLabel: "TANGGUNG JAWAB UTAMA",
