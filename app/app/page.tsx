@@ -62,11 +62,10 @@ const divisions: DivisionItem[] = [
     id: "partner-relations-qa",
     title: "Partner Relations & Quality Assurance",
     shortDesc: "Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan",
-    quote:
-      '"SPESIFIKASI TANGGUNG JAWAB & KRITERIA — Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan"',
+    quote: '"SPESIFIKASI TANGGUNG JAWAB & KRITERIA"',
     icon: ShieldCheck,
-    respLabel: "TANGGUNG JAWAB UTAMA (WHAT YOU DO)",
-    reqLabel: "KRITERIA WAJIB (MUST HAVE)",
+    respLabel: "TANGGUNG JAWAB UTAMA",
+    reqLabel: "KRITERIA WAJIB",
     responsibilities: [
       "Scouting & Onboarding: Melakukan mapping, pendekatan, dan seleksi ketat terhadap Psikolog Klinis dan Life Coach potensial yang berintegritas dan memiliki keahlian dalam bidangnya.",
       "Kepatuhan & Kontrak: Memastikan seluruh mitra melengkapi dokumen legalitas (SIP/sertifikasi) dan menandatangani Perjanjian Kerja Sama (PKS) yang sah dan sesuai standar.",
@@ -75,9 +74,8 @@ const divisions: DivisionItem[] = [
       "Admin & Revenue Sharing: Mengelola administrasi penjadwalan mitra dan memverifikasi data sesi agar proses revenue sharing (bagi hasil) berjalan akurat dan tepat waktu.",
     ],
     requirements: [
-      "Wanita, usia maksimal 25 tahun (sesuai mandat CEO).",
       "Pendidikan minimal S1 Psikologi (untuk memahami latar belakang mitra) atau jurusan komunikasi/manajemen dengan peminatan SDM/kemitraan.",
-      "Memiliki pengalaman kerja riil 1–2 tahun (masuk kategori Junior Professional) dalam bidang partnership, talent acquisition, atau community relations.",
+      "Memiliki pengalaman kerja riil 1–2 tahun dalam bidang partnership, talent acquisition, atau community relations.",
       "Memiliki empati tinggi, kemampuan komunikasi asertif, dan ketelitian administratif yang kuat.",
     ],
     plusPoints: [
@@ -105,29 +103,6 @@ const divisions: DivisionItem[] = [
       "Kesiapan Kolaborasi Lintas Peran: Mampu bekerja sama dalam ekosistem Mental Health & Productivity (rujukan/kolaborasi antar-ahli, monitoring program, dan continuous improvement).",
     ],
     subSections: [
-      {
-        heading: "1. Kebijakan Umum & Kriteria Wajib BetterLife Expert Partner",
-        lead: "Prinsip Expertise over Age berlaku mutlak untuk seluruh mitra eksternal: penilaian berbasis jam terbang praktik, rekam jejak penanganan kasus/program, etika profesi, dan standar mutu BetterLife—bukan usia biologis.",
-        groups: [
-          {
-            label: "Kriteria Wajib (Semua Kategori Partner)",
-            items: [
-              "Rekam Jejak & Jam Terbang Terverifikasi: Memiliki bukti pengalaman praktik nyata, portofolio klien/program, serta jam terbang yang terukur sesuai jenjang grading (Associate, Professional, Senior, Principal).",
-              "Kepatuhan Etik & Kerahasiaan: Mematuhi kode etik profesi, menjaga keamanan emosional pengguna, dan melindungi kerahasiaan data klien/perusahaan.",
-              "Standar Operasional & Kualitas: Menggunakan mekanisme resmi BetterLife (jadwal, dokumentasi, pelaporan, dan auto matching berbasis asesmen) serta memenuhi target mutu layanan (ketepatan jadwal, respons, dan evaluasi).",
-              "Kesiapan Kolaborasi Lintas Peran: Mampu bekerja sama dalam ekosistem Mental Health & Productivity (rujukan/kolaborasi antar-ahli, monitoring program, dan continuous improvement).",
-            ],
-          },
-          {
-            label: "Jobdesk Inti (Semua Kategori Partner)",
-            items: [
-              "Melaksanakan sesi/program sesuai penugasan BTC (paket Weekly Reset, Monthly Recovery, Monthly Growth, Transformation) dan/atau program BTB (Starter, Growth, Strategic—online, offline, maupun hybrid).",
-              "Menyusun catatan sesi, action plan/rekomendasi, serta evaluasi perkembangan klien sesuai format/SOP BetterLife.",
-              "Mengikuti onboarding, lisensi/standarisasi internal BetterLife, supervisi/pengembangan kompetensi, serta tinjauan kinerja berkala.",
-            ],
-          },
-        ],
-      },
       {
         heading: "2. Psikolog S1 (Konsultan)",
         focus:
@@ -443,7 +418,7 @@ const generalRequirements = [
 ];
 
 const specialNotes = [
-  "Berkomitmen untuk memberi prioritas khusus pada Proyek Kesehatan Mental yang sedang digarap (khusus bagi kandidat yang memiliki pekerjaan di tempat lain)",
+  "Berkomitmen untuk memberi prioritas khusus pada Proyek Kesehatan Mental yang sedang digarap (khusus bagi kandidat yang memiliki pekerjaan di tempat lain).",
 ];
 
 const timeline = [
