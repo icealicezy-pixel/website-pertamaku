@@ -804,7 +804,7 @@ export default function Home() {
             </h3>
             <p className="mt-2 text-sm text-white/75 leading-relaxed">
               PKWT dengan gajih dan tunjangan lengkap sesuai standar kerja dengan
-              standar UMR Jakarta Selatan
+              standar UMK Jakarta Selatan.
             </p>
           </div>
 
