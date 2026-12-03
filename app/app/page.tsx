@@ -878,7 +878,8 @@ export default function Home() {
 
           <p className="mt-10 text-center text-xs italic text-slate-400">
             *Seluruh proses dilakukan secara online
-          <P className="mt-10 text-center text-xs italic text-slate-400">
+          </p>
+          <P className="mt-1.5 text-center text-xs italic text-slate-400">
             *Batas registrasi: 15 Desember 2026
           </p>
         </section>
