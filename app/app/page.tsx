@@ -356,7 +356,7 @@ const divisions: DivisionItem[] = [
   },
   {
     id: "system-it",
-    title: "System IT",
+    title: "IT System",
     shortDesc: "Pengembangan MVP dan Fondasi Teknis",
     quote: '"MVP Development & Technical Foundation"',
     icon: Terminal,
@@ -803,7 +803,7 @@ export default function Home() {
               Pasca Investment: PKWT
             </h3>
             <p className="mt-2 text-sm text-white/75 leading-relaxed">
-              PKWT dengan gajih dan tunjangan lengkap sesuai standar kerja dengan
+              PKWT dengan gaji dan tunjangan lengkap sesuai standar kerja dengan
               standar UMK Jakarta Selatan.
             </p>
           </div>
