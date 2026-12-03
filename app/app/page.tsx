@@ -880,7 +880,7 @@ export default function Home() {
             *Seluruh proses dilakukan secara online
           </p>
           <p className="mt-1.5 text-center text-xs italic text-slate-400">
-            *Batas registrasi: 15 Desember 2026
+            *Batas registrasi: 18 Desember 2026
           </p>
         </section>
 
