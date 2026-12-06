@@ -555,14 +555,31 @@ export default function Home() {
   const [openDivisionId, setOpenDivisionId] = useState<string | null>(null);
 
   const toggleDivision = (id: string) => {
-    setOpenDivisionId((prev) => (prev === id ? null : id));
+    const isOpening = openDivisionId !== id;
+    setOpenDivisionId(isOpening ? id : null);
+
+    if (isOpening) {
+      window.setTimeout(() => {
+        const cardEl = document.getElementById(id);
+        if (!cardEl) return;
+
+        const topOffset = 16;
+        const targetY =
+          cardEl.getBoundingClientRect().top + window.scrollY - topOffset;
+
+        window.scrollTo({
+          top: Math.max(0, targetY),
+          behavior: "smooth",
+        });
+      }, 220);
+    }
   };
 
   return (
     /* LATAR PALING BELAKANG: WARNA KREM (#F7F4F2) SESUAI SOP */
     <div
-      style={{ backgroundColor: "#F7F4F2" }}
-      className="min-h-screen w-full text-[#232323] font-[family-name:var(--font-inter)] font-normal antialiased scroll-smooth"
+      style={{ backgroundColor: "#F7F4F2", overflowAnchor: "none" }}
+      className="min-h-screen w-full text-[#232323] font-[family-name:var(--font-inter)] font-normal antialiased"
     >
       {/* LATAR TEKS UTAMA: KOLOM PUTIH BERSIH TERPUSAT DENGAN EFEK SHADOW PREMIUM */}
       <div
@@ -689,7 +706,7 @@ export default function Home() {
                   <div
                     key={div.id}
                     id={div.id}
-                    className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                    className={`rounded-2xl border transition-colors duration-300 overflow-hidden ${
                       isOpen
                         ? "bg-white border-[#69BEEF]/60 shadow-sm"
                         : "bg-[#F7F4F2]/75 hover:bg-[#A0DEFF]/20 border-slate-100"
@@ -704,7 +721,7 @@ export default function Home() {
                     >
                       <div className="flex items-start gap-3 min-w-0">
                         <div
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition ${
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-300 ${
                             isOpen
                               ? "bg-[#69BEEF] text-white"
                               : "bg-[#BCF2F6]/60 text-[#69BEEF]"
@@ -714,7 +731,7 @@ export default function Home() {
                         </div>
                         <div className="min-w-0">
                           <h3
-                            className={`font-[family-name:var(--font-poppins)] font-semibold text-[15px] transition ${
+                            className={`font-[family-name:var(--font-poppins)] font-semibold text-[15px] transition-colors duration-300 ${
                               isOpen
                                 ? "text-[#69BEEF]"
                                 : "text-[#232323] group-hover:text-[#69BEEF]"
@@ -731,7 +748,7 @@ export default function Home() {
                       </div>
 
                       <div
-                        className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                        className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
                           isOpen
                             ? "bg-[#69BEEF]/10 border-[#69BEEF]/40 text-[#69BEEF] rotate-180"
                             : "bg-white border-slate-100 text-slate-400 group-hover:text-[#69BEEF] group-hover:border-[#69BEEF]/40"
@@ -741,158 +758,167 @@ export default function Home() {
                       </div>
                     </button>
 
-                    {/* Rincian Divisi (Terlipat / Tersembunyi Secara Default) */}
-                    {isOpen && (
-                      <div className="px-4 pb-6 pt-3 border-t border-slate-100 bg-white">
-                        {div.quote && (
-                          <p className="text-[14px] font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
-                            {div.quote}
-                          </p>
-                        )}
-
-                        {/* Tanggung Jawab / Fokus Peran */}
-                        <div className={div.quote ? "mt-5" : "mt-1"}>
-                          <div className="flex items-center gap-2.5 mb-2.5">
-                            <span className="w-1 h-4 bg-[#69BEEF] rounded-full" />
-                            <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
-                              {div.respLabel || "TANGGUNG JAWAB"}
-                            </h4>
-                          </div>
-                          <ul className="space-y-2 text-slate-600 text-[13.5px] leading-relaxed">
-                            {div.responsibilities.map((item) => (
-                              <li key={item} className="flex items-start gap-2.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 shrink-0" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* Card Kriteria Wajib & AI Workflow */}
-                        <div className="mt-5 rounded-2xl bg-[#F7F4F2]/75 border border-slate-100 p-4">
-                          <div className="flex items-center gap-2 mb-3">
-                            <CheckCircle2 className="w-4 h-4 text-[#232323]" />
-                            <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
-                              {div.reqLabel || "KRITERIA WAJIB"}
-                            </h4>
-                          </div>
-                          <ul className="space-y-2.5 text-[#232323]/85 text-[13.5px] leading-relaxed">
-                            {div.requirements.map((req) => (
-                              <li key={req} className="flex items-start gap-2.5">
-                                <CheckCircle2 className="w-4 h-4 text-[#69BEEF] mt-0.5 shrink-0" />
-                                <span>{req}</span>
-                              </li>
-                            ))}
-                          </ul>
-
-                          {div.aiWorkflow && div.aiWorkflow.length > 0 && (
-                            <>
-                              <hr className="my-4 border-slate-200/70" />
-
-                              <div className="flex items-center gap-2 mb-2.5">
-                                <Sparkles className="w-4 h-4 text-slate-500" />
-                                <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
-                                  AI WORKFLOW
-                                </h4>
-                              </div>
-                              <div className="flex flex-wrap gap-2">
-                                {div.aiWorkflow.map((tag) => (
-                                  <span
-                                    key={tag}
-                                    className="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-xs font-normal text-slate-600"
-                                  >
-                                    {tag}
-                                  </span>
-                                ))}
-                              </div>
-                            </>
+                    {/* Rincian Divisi dengan Transisi Accordion Mulus */}
+                    <div
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-4 pb-6 pt-3 border-t border-slate-100 bg-white">
+                          {div.quote && (
+                            <p className="text-[14px] font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
+                              {div.quote}
+                            </p>
                           )}
-                        </div>
 
-                        {/* Sub-Kategori / Jalur Peran (Khusus Divisi dengan Jalur Rinci) */}
-                        {div.subSections && div.subSections.length > 0 && (
-                          <div className="mt-5 space-y-3.5">
-                            {div.subSections.map((sub) => (
-                              <div
-                                key={sub.heading}
-                                className="rounded-2xl bg-[#F7F4F2]/60 border border-slate-200/70 p-4"
-                              >
-                                <h4 className="text-[13.5px] font-[family-name:var(--font-poppins)] font-bold text-[#232323]">
-                                  {sub.heading}
-                                </h4>
-                                {sub.focus && (
-                                  <p className="mt-1 text-xs font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
-                                    {sub.focus}
-                                  </p>
-                                )}
-                                {sub.lead && (
-                                  <p className="mt-2 text-[13px] text-slate-700 leading-relaxed">
-                                    {sub.lead}
-                                  </p>
-                                )}
-                                <div className="mt-3 space-y-3">
-                                  {sub.groups.map((grp) => (
-                                    <div key={grp.label}>
-                                      <p className="text-[11px] font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-700">
-                                        {grp.label}
-                                      </p>
-                                      <ul className="mt-1.5 space-y-1.5 text-[13px] text-slate-600 leading-relaxed">
-                                        {grp.items.map((pt) => (
-                                          <li
-                                            key={pt}
-                                            className="flex items-start gap-2.5"
-                                          >
-                                            <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
-                                            <span>{pt}</span>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-
-                        {/* Catatan Khusus Divisi (Jika Ada) */}
-                        {div.noteBox && (
-                          <div className="mt-5 rounded-2xl bg-[#BCF2F6]/35 border border-[#A0DEFF] p-4">
-                            <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#69BEEF]">
-                              {div.noteBox.title}
-                            </h4>
-                            <ul className="mt-2 space-y-1.5 text-[13px] text-slate-700 leading-relaxed">
-                              {div.noteBox.items.map((noteItem) => (
-                                <li
-                                  key={noteItem}
-                                  className="flex items-start gap-2.5"
-                                >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
-                                  <span>{noteItem}</span>
+                          {/* Tanggung Jawab / Fokus Peran */}
+                          <div className={div.quote ? "mt-5" : "mt-1"}>
+                            <div className="flex items-center gap-2.5 mb-2.5">
+                              <span className="w-1 h-4 bg-[#69BEEF] rounded-full" />
+                              <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
+                                {div.respLabel || "TANGGUNG JAWAB"}
+                              </h4>
+                            </div>
+                            <ul className="space-y-2 text-slate-600 text-[13.5px] leading-relaxed">
+                              {div.responsibilities.map((item) => (
+                                <li key={item} className="flex items-start gap-2.5">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 shrink-0" />
+                                  <span>{item}</span>
                                 </li>
                               ))}
                             </ul>
                           </div>
-                        )}
 
-                        {/* Nilai Tambah */}
-                        {div.plusPoints.length > 0 && (
-                          <div className="mt-5">
-                            <div className="flex items-center gap-2 mb-2">
-                              <PlusCircle className="w-4 h-4 text-slate-500" />
-                              <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
-                                NILAI TAMBAH
+                          {/* Card Kriteria Wajib & AI Workflow */}
+                          <div className="mt-5 rounded-2xl bg-[#F7F4F2]/75 border border-slate-100 p-4">
+                            <div className="flex items-center gap-2 mb-3">
+                              <CheckCircle2 className="w-4 h-4 text-[#232323]" />
+                              <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
+                                {div.reqLabel || "KRITERIA WAJIB"}
                               </h4>
                             </div>
-                            <ul className="space-y-1.5 text-[13px] italic text-slate-500">
-                              {div.plusPoints.map((plus) => (
-                                <li key={plus}>+ {plus}</li>
+                            <ul className="space-y-2.5 text-[#232323]/85 text-[13.5px] leading-relaxed">
+                              {div.requirements.map((req) => (
+                                <li key={req} className="flex items-start gap-2.5">
+                                  <CheckCircle2 className="w-4 h-4 text-[#69BEEF] mt-0.5 shrink-0" />
+                                  <span>{req}</span>
+                                </li>
                               ))}
                             </ul>
+
+                            {div.aiWorkflow && div.aiWorkflow.length > 0 && (
+                              <>
+                                <hr className="my-4 border-slate-200/70" />
+
+                                <div className="flex items-center gap-2 mb-2.5">
+                                  <Sparkles className="w-4 h-4 text-slate-500" />
+                                  <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
+                                    AI WORKFLOW
+                                  </h4>
+                                </div>
+                                <div className="flex flex-wrap gap-2">
+                                  {div.aiWorkflow.map((tag) => (
+                                    <span
+                                      key={tag}
+                                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-xs font-normal text-slate-600"
+                                    >
+                                      {tag}
+                                    </span>
+                                  ))}
+                                </div>
+                              </>
+                            )}
                           </div>
-                        )}
+
+                          {/* Sub-Kategori / Jalur Peran (Khusus Divisi dengan Jalur Rinci) */}
+                          {div.subSections && div.subSections.length > 0 && (
+                            <div className="mt-5 space-y-3.5">
+                              {div.subSections.map((sub) => (
+                                <div
+                                  key={sub.heading}
+                                  className="rounded-2xl bg-[#F7F4F2]/60 border border-slate-200/70 p-4"
+                                >
+                                  <h4 className="text-[13.5px] font-[family-name:var(--font-poppins)] font-bold text-[#232323]">
+                                    {sub.heading}
+                                  </h4>
+                                  {sub.focus && (
+                                    <p className="mt-1 text-xs font-[family-name:var(--font-poppins)] font-semibold text-[#69BEEF] leading-relaxed">
+                                      {sub.focus}
+                                    </p>
+                                  )}
+                                  {sub.lead && (
+                                    <p className="mt-2 text-[13px] text-slate-700 leading-relaxed">
+                                      {sub.lead}
+                                    </p>
+                                  )}
+                                  <div className="mt-3 space-y-3">
+                                    {sub.groups.map((grp) => (
+                                      <div key={grp.label}>
+                                        <p className="text-[11px] font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-700">
+                                          {grp.label}
+                                        </p>
+                                        <ul className="mt-1.5 space-y-1.5 text-[13px] text-slate-600 leading-relaxed">
+                                          {grp.items.map((pt) => (
+                                            <li
+                                              key={pt}
+                                              className="flex items-start gap-2.5"
+                                            >
+                                              <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
+                                              <span>{pt}</span>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Catatan Khusus Divisi (Jika Ada) */}
+                          {div.noteBox && (
+                            <div className="mt-5 rounded-2xl bg-[#BCF2F6]/35 border border-[#A0DEFF] p-4">
+                              <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#69BEEF]">
+                                {div.noteBox.title}
+                              </h4>
+                              <ul className="mt-2 space-y-1.5 text-[13px] text-slate-700 leading-relaxed">
+                                {div.noteBox.items.map((noteItem) => (
+                                  <li
+                                    key={noteItem}
+                                    className="flex items-start gap-2.5"
+                                  >
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#69BEEF] mt-2 shrink-0" />
+                                    <span>{noteItem}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          {/* Nilai Tambah */}
+                          {div.plusPoints.length > 0 && (
+                            <div className="mt-5">
+                              <div className="flex items-center gap-2 mb-2">
+                                <PlusCircle className="w-4 h-4 text-slate-500" />
+                                <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
+                                  NILAI TAMBAH
+                                </h4>
+                              </div>
+                              <ul className="space-y-1.5 text-[13px] italic text-slate-500">
+                                {div.plusPoints.map((plus) => (
+                                  <li key={plus}>+ {plus}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
@@ -1000,6 +1026,9 @@ export default function Home() {
 
           <p className="mt-10 text-center text-xs italic text-slate-400">
             *Seluruh proses dilakukan secara online
+          </p>
+          <p className="mt-1.5 text-center text-xs italic text-slate-400">
+            *Batas registrasi: 24 Desember 2026
           </p>
         </section>
 
