@@ -433,7 +433,7 @@ const divisions: DivisionItem[] = [
   },
   {
     id: "system-it",
-    title: "IT Internal",
+    title: "Technology & Digital Platform",
     shortDesc: "Platform Terintegrasi dan Keamanan Sistem",
     icon: Terminal,
     respLabel: "TANGGUNG JAWAB UTAMA",
