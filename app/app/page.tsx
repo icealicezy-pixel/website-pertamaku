@@ -262,7 +262,7 @@ const divisions: DivisionItem[] = [
     id: "people-organizational-support",
     title: "People & Organizational Support",
     shortDesc:
-      "Mengelola rekrutmen tim internal, administrasi kepegawaian, budaya kerja berbasis kesehatan mental (mental wellbeing culture), dan pengembangan kompetensi internal",
+      "Seleksi, Performance, & Development SDM Internal",
     icon: Users,
     respLabel: "TANGGUNG JAWAB",
     reqLabel: "KRITERIA WAJIB",
