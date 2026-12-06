@@ -61,7 +61,7 @@ const divisions: DivisionItem[] = [
   {
     id: "partner-relations-qa",
     title: "Partner Relations & Quality Assurance",
-    shortDesc: "Standarisasi Mutu dan Kepatuhan Layanan",
+    shortDesc: "Kemitraan Ahli, Standarisasi Mutu, dan Kepatuhan Layanan",
     quote: '"SPESIFIKASI TANGGUNG JAWAB & KRITERIA"',
     icon: ShieldCheck,
     respLabel: "TANGGUNG JAWAB UTAMA",
@@ -105,7 +105,7 @@ const divisions: DivisionItem[] = [
     ],
     subSections: [
       {
-        heading: "1. Psikolog S1 (Konsultan)",
+        heading: "2. Psikolog S1 (Konsultan)",
         focus:
           "Fokus: Konseling non-klinis, edukasi psikologis, asesmen/pemetaan awal non-patologis, serta pendampingan penyesuaian hidup, karier, dan produktivitas.",
         groups: [
@@ -128,7 +128,7 @@ const divisions: DivisionItem[] = [
         ],
       },
       {
-        heading: "2. Psikolog Klinis",
+        heading: "3. Psikolog Klinis",
         focus:
           "Fokus: Asesmen psikologis mendalam, penanganan kondisi klinis/emosional yang lebih kompleks, intervensi klinis, serta supervisi/penanganan kasus berisiko tinggi.",
         groups: [
@@ -151,7 +151,7 @@ const divisions: DivisionItem[] = [
         ],
       },
       {
-        heading: "3. Wellness Coach",
+        heading: "4. Wellness Coach",
         focus:
           "Fokus: Perubahan perilaku berkelanjutan (behavior change), pembentukan kebiasaan sehat, manajemen produktivitas, transisi/arah karier, dan holistic wellbeing.",
         groups: [
@@ -188,22 +188,32 @@ const divisions: DivisionItem[] = [
   {
     id: "marketing-brand-community",
     title: "Marketing, Brand & Community",
-    shortDesc: "Akuisisi Pengguna & Mitra, Identitas Brand, dan Komunitas",
+    shortDesc:
+      "Akuisisi Pengguna & Expert Partner, Arah Brand & Komunitas",
     quote:
-      '"Menggerakkan pertumbuhan akuisisi pengguna dan mitra, menjaga konsistensi identitas brand, serta membangun ruang komunitas yang suportif"',
+      '"Menggerakkan pertumbuhan akuisisi pengguna dan expert partner, menjaga konsistensi arah brand, serta membangun ruang komunitas yang suportif"',
     icon: Megaphone,
+    respLabel: "TANGGUNG JAWAB",
+    reqLabel: "KRITERIA WAJIB",
     responsibilities: [
-      "Menyusun dan mengeksekusi kampanye pemasaran digital dan kemitraan untuk mendorong pendaftaran pengguna maupun expert partner.",
-      "Menjaga keselarasan visual, pesan, dan tone komunikasi brand di seluruh kanal publik.",
+      "Menyusun dan mengeksekusi kampanye pemasaran digital, edukasi, dan aktivasi untuk mendorong pendaftaran pengguna (BTC) maupun expert partner.",
+      "Menjaga konsistensi brand messaging, tone of voice, narasi kisah/testimoni BTC & BTB (termasuk kepekaan/persetujuan publikasi), serta keselarasan arah komunikasi brand di kanal publik.",
       "Mengelola dan mengaktifkan komunitas agar tetap relevan, aman, dan berdaya.",
+      "Memberikan arahan konten/narasi kepada Design Team untuk produksi aset visual & video, serta berkoordinasi dengan Corporate & Partnership terkait kampanye/aktivasi yang menyentuh mitra institusi atau korporasi.",
     ],
     requirements: [
-      "Memahami strategi kampanye digital, komunikasi brand, dan pengelolaan komunitas.",
-      "Mampu menyusun pesan yang empatik, jelas, dan selaras dengan isu kesehatan mental.",
-      "Inisiatif, adaptif, dan terbiasa memantau hasil kampanye secara terukur.",
+      "Memahami strategi kampanye digital, brand messaging, komunikasi publik, dan pengelolaan komunitas.",
+      "Mampu menyusun pesan yang empatik, jelas, dan selaras dengan isu mental health.",
+      "Inisiatif, adaptif, rapi dalam koordinasi lintas tim, dan terbiasa memantau performa kampanye secara terukur.",
+    ],
+    aiWorkflow: [
+      "Riset audiens, tren kampanye & ide sudut pandang konten",
+      "Penyusunan copywriting, messaging & skrip/narasi kampanye",
+      "Pemantauan performa kampanye & community engagement",
     ],
     plusPoints: [
-      "Memperoleh pengalaman langsung membangun brand dan ekosistem komunitas kesehatan mental dari fase awal dengan dampak sosial nyata serta portofolio kampanye terukur",
+      "Pengalaman mengelola kampanye akuisisi pengguna/komunitas di wellness, mental health, atau produk digital",
+      "Terbiasa mengkurasi cerita/testimoni yang sensitif secara etika dan empatik",
     ],
   },
   {
@@ -214,7 +224,7 @@ const divisions: DivisionItem[] = [
       '"Menjaga kelancaran operasional layanan harian, koordinasi session/program, serta kualitas pengalaman pengguna dan mitra"',
     icon: Settings,
     responsibilities: [
-      "Mengatur alur operasional layanan, penjadwalan, dan koordinasi administratif antara pengguna, tim, dan mitra layanan.",
+      "Mengatur alur operasional layanan harian, penjadwalan, dan koordinasi administratif antara pengguna, tim, dan mitra layanan.",
       "Menangani customer support, eskalasi kendala, serta pemantauan standar kualitas layanan (SLA/kepuasan pengguna).",
       "Menyusun dan merapikan SOP serta alur kerja operasional agar efisien dan minim hambatan.",
     ],
@@ -249,6 +259,38 @@ const divisions: DivisionItem[] = [
     ],
   },
   {
+    id: "people-organizational-support",
+    title: "People & Organizational Support",
+    shortDesc:
+      "Mengelola rekrutmen tim internal, administrasi kepegawaian, budaya kerja berbasis kesehatan mental (mental wellbeing culture), dan pengembangan kompetensi internal",
+    icon: Users,
+    respLabel: "TANGGUNG JAWAB",
+    reqLabel: "KRITERIA WAJIB",
+    responsibilities: [
+      "Menjalankan proses rekrutmen tim internal secara end-to-end (sourcing, screening, jadwal interview, hingga onboarding).",
+      "Mengelola database kepegawaian, kontrak kerja, absensi, dan dokumen administrasi tim secara rapi dan rahasia.",
+      "Merancang serta menjaga implementasi budaya kerja sehat (mental wellbeing culture) melalui check-in berkala dan aktivitas penguatan tim.",
+      "Memfasilitasi program pengembangan kompetensi internal (learning & development) serta evaluasi kinerja rutin.",
+      "Mengelola dukungan operasional harian, koordinasi virtual office/ruang kerja hybrid, serta pengadaan kebutuhan kerja berbasis prinsip lean dan asset-light.",
+    ],
+    requirements: [
+      "Pendidikan dari jurusan Psikologi, Manajemen SDM, Administrasi Bisnis, atau bidang relevan.",
+      "Memiliki komunikasi interpersonal yang empatik, terstruktur, dan mampu menjaga kerahasiaan data (confidentiality).",
+      "Terbiasa bekerja secara remote-first atau hybrid dengan manajemen waktu dan administrasi digital yang rapi (Google Workspace / Notion).",
+      "Memiliki ketertarikan kuat pada isu kesehatan mental dan pengembangan organisasi startup yang dinamis.",
+    ],
+    aiWorkflow: [
+      "Screening & Recruitment Automation: Memanfaatkan AI untuk menyusun job description, menyaring CV berdasarkan matriks kompetensi, dan merangkum catatan hasil interview.",
+      "HR Administration & SOP Drafting: Menggunakan AI untuk menyusun draf kontrak, SOP onboarding, kebijakan internal, serta template komunikasi kepegawaian secara cepat.",
+      "Culture & Engagement Insights: Mengolah hasil survei kepuasan dan wellbeing check-in tim menggunakan AI untuk memetakan kebutuhan dukungan atau pelatihan internal.",
+    ],
+    plusPoints: [
+      "Memiliki pengalaman mengelola rekrutmen, organisasi, atau administrasi SDM di startup atau komunitas.",
+      "Memahami dasar-dasar ketenagakerjaan di Indonesia (PKWT, perjanjian kerja sama/freelance).",
+      "Terbiasa menggunakan tools produktivitas modern seperti Notion, Airtable, atau Trello untuk pelacakan kandidat (ATS sederhana).",
+    ],
+  },
+  {
     id: "admin-bisnis",
     title: "Business Administration",
     shortDesc: "Struktur, Dokumen, dan Kesiapan Investor",
@@ -279,107 +321,185 @@ const divisions: DivisionItem[] = [
     id: "tim-design",
     title: "Design Team",
     shortDesc: "Cerita Visual dan Kejelasan Ide",
-    quote: '"Visual story & clarity of idea"',
+    quote: '"Visual Story & Clarity of Idea"',
     icon: PenTool,
+    respLabel: "TANGGUNG JAWAB",
+    reqLabel: "KRITERIA WAJIB",
     responsibilities: [
-      "Desain pitch deck investor",
-      "Visual konsep platform",
-      "Grand design brand BetterLife",
-      "Menyederhanakan ide kompleks menjadi visual jelas",
+      "Eksekusi layout visual pitch deck berdasarkan arahan konten & narasi tim terkait",
+      "Editing video kampanye, testimoni/cerita BTB & BTC, dan materi dokumentasi yang empatik serta menyentuh emosi",
+      "Pembuatan aset visual kampanye, konten media sosial, dan materi pendukung sesuai brand guideline",
+      "Penyusunan sketsa/konsep visual antarmuka & materi program bersama tim produk/teknologi",
+      "Menyederhanakan informasi atau ide kompleks menjadi visual dan video yang jelas serta mudah dipahami",
     ],
     requirements: [
-      "Menguasai PPT / Google Slides / Figma",
-      "Visual storytelling yang kuat",
-      "Iteratif & cepat dalam revisi",
-      "Sensitif terhadap isu mental health",
+      "Menguasai PPT / Google Slides / Figma serta tools editing visual & video (seperti CapCut / Premiere Pro / DaVinci / Canva)",
+      "Visual & video storytelling yang kuat, peka ritme emosi, dan rapi dalam menata hierarki informasi",
+      "Iteratif, cepat dalam revisi, dan konsisten mengikuti brand guideline",
+      "Sensitif terhadap isu mental health serta menjaga kepekaan cerita audiens/klien",
     ],
     aiWorkflow: [
-      "Generasi ide visual",
-      "Pembuatan moodboard",
-      "Eksplorasi layout alternatif",
+      "Generasi ide visual & konsep storyline/shot video",
+      "Pembuatan moodboard & referensi pacing/warna",
+      "Eksplorasi layout & cut alternatif",
     ],
     plusPoints: [
-      "Pernah mendesain pitch deck startup",
-      "Paham branding digital product",
+      "Pernah mengedit video cerita/testimoni/kampanye yang bernuansa emosional atau mental health",
+      "Terbiasa bekerja cepat dalam sprint eksekusi dengan brand guideline yang sudah ada",
     ],
   },
   {
     id: "finance",
     title: "Finance",
-    shortDesc: "Angka Masuk Akal dan Ramah Investor",
-    quote: '"Angka masuk akal & investor-friendly"',
+    shortDesc: "Kontrol Anggaran & Kas",
     icon: PieChart,
+    respLabel: "TANGGUNG JAWAB",
+    reqLabel: "KRITERIA & KOMPETENSI KANDIDAT FINANCE",
     responsibilities: [
-      "Estimasi biaya awal & proyeksi 12–36 bulan",
-      "Valuasi awal & unit economics",
-      "Kolaborasi erat dengan tim strategi",
+      "Mengelola realisasi anggaran per fase (milestone-based budgeting) agar pengeluaran terkunci pada kesiapan deliverable di roadmap, bukan sekadar kalender.",
+      "Menjaga likuiditas, cash reserve, operating cash buffer, dan runway perusahaan dengan prinsip capital efficiency.",
+      "Memantau burn rate dan memastikan tidak terjadi pembengkakan biaya operasional (overhead).",
+      "Mengelola alur penagihan dan penerimaan pembayaran BTC (pembayaran penuh di muka) serta BTB (skema DP dan pelunasan berbasis milestone/termin kontrak).",
+      "Melakukan rekonsiliasi transaksi dan potongan biaya payment gateway secara berkala.",
+      "Menghitung dan memverifikasi pembagian pendapatan (revenue sharing) untuk layanan online dan offline, serta memproses payout manual ke psikolog/Expert Partner dengan akurat.",
+      "Mengelola administrasi penggajian tim inti, manajemen, dan staf operasional sesuai tahapan rekrutmen dan evaluasi KPI tahunan.",
+      "Memastikan kepatuhan perpajakan perusahaan dan mitra (PPh 21, PPh 23, PPN sesuai ketentuan) serta administrasi BPJS.",
+      "Menyusun pencatatan akuntansi berbasis akrual (standar PSAK), laporan keuangan bulanan/tahunan, serta laporan transparansi berkala untuk jajaran direksi, komisaris, dan investor.",
+      "Memantau struktur biaya langsung (COGS), efisiensi biaya venue/operasional program, serta rasio kesehatan unit economics pada segmen BTC maupun BTB.",
+      "Menjadi penjaga single source of truth data keuangan lintas divisi dan menyederhanakan analisis angka menjadi rekomendasi keputusan bisnis yang rasional bagi CEO dan tim non-finance.",
     ],
     requirements: [
-      "Paham Cashflow, burn rate, runway",
-      "Bisa menjelaskan angka ke orang non-finance",
-      "Rasional & tidak overclaim",
+      "Memahami siklus akuntansi berbasis akrual (PSAK), perpajakan badan/mitra, dan pengelolaan payroll.",
+      "Terbiasa melakukan rekonsiliasi transaksi digital (payment gateway), pengelolaan arus kas (cashflow), dan kontrol anggaran berbasis milestone.",
+      "Teliti dalam verifikasi invoicing BTB, perhitungan revenue sharing, dan administrasi kontrak pembayaran.",
+      "Mampu mengolah data keuangan menjadi laporan yang ringkas, jelas, dan mudah dipahami oleh manajemen maupun investor.",
     ],
-    aiWorkflow: [
-      "Simulasi skenario keuangan",
-      "Sensitivity analysis",
-      "Perbandingan model bisnis",
+    subSections: [
+      {
+        heading: "Budget & Cash Management",
+        groups: [
+          {
+            label: "Fokus Kerja",
+            items: [
+              "Mengelola realisasi anggaran per fase (milestone-based budgeting) agar pengeluaran terkunci pada kesiapan deliverable di roadmap, bukan sekadar kalender.",
+              "Menjaga likuiditas, cash reserve, operating cash buffer, dan runway perusahaan dengan prinsip capital efficiency.",
+              "Memantau burn rate dan memastikan tidak terjadi pembengkakan biaya operasional (overhead).",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Operasional Pendapatan & Pembayaran Mitra (Revenue & Payout Operations)",
+        groups: [
+          {
+            label: "Fokus Kerja",
+            items: [
+              "Mengelola alur penagihan dan penerimaan pembayaran BTC (pembayaran penuh di muka) serta BTB (skema DP dan pelunasan berbasis milestone/termin kontrak).",
+              "Melakukan rekonsiliasi transaksi dan potongan biaya payment gateway secara berkala.",
+              "Menghitung dan memverifikasi pembagian pendapatan (revenue sharing) untuk layanan online dan offline, serta memproses payout manual ke psikolog/Expert Partner dengan akurat.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Penggajian, Pajak & Pelaporan Keuangan (Payroll, Tax & Financial Reporting)",
+        groups: [
+          {
+            label: "Fokus Kerja",
+            items: [
+              "Mengelola administrasi penggajian tim inti, manajemen, dan staf operasional sesuai tahapan rekrutmen dan evaluasi KPI tahunan.",
+              "Memastikan kepatuhan perpajakan perusahaan dan mitra (PPh 21, PPh 23, PPN sesuai ketentuan) serta administrasi BPJS.",
+              "Menyusun pencatatan akuntansi berbasis akrual (standar PSAK), laporan keuangan bulanan/tahunan, serta laporan transparansi berkala untuk jajaran direksi, komisaris, dan investor.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Pengawasan Unit Economics & Audit Internal",
+        groups: [
+          {
+            label: "Fokus Kerja",
+            items: [
+              "Memantau struktur biaya langsung (COGS), efisiensi biaya venue/operasional program, serta rasio kesehatan unit economics pada segmen BTC maupun BTB.",
+              "Menjadi penjaga single source of truth data keuangan lintas divisi dan menyederhanakan analisis angka menjadi rekomendasi keputusan bisnis yang rasional bagi CEO dan tim non-finance.",
+            ],
+          },
+        ],
+      },
     ],
-    plusPoints: ["Pengalaman di startup early-stage"],
+    plusPoints: [],
   },
   {
     id: "business-strategy",
-    title: "Business Strategy",
-    shortDesc: "Validasi Kelayakan dan Skalabilitas Ide",
-    quote: '"Validasi kelayakan & skalabilitas ide"',
+    title: "Corporate & Partnership",
+    shortDesc: "Kemitraan Korporasi, Institusi & Relasi Investor",
     icon: TrendingUp,
+    respLabel: "TANGGUNG JAWAB",
+    reqLabel: "KRITERIA WAJIB",
     responsibilities: [
-      "Analisa Market nasional & global",
-      "Segmentasi user & Positioning BetterLife",
-      "Business model & early GTM",
-      "Sinkronisasi strategi dengan finance",
+      "Menjalankan corporate sales, account management, dan koordinasi program korporasi untuk akuisisi serta retensi klien BTB.",
+      "Mengembangkan kemitraan strategis dengan perusahaan, sekolah, kampus, pemerintah, dan komunitas.",
+      "Mengelola komunikasi, pembaruan progres (investor update), serta kesiapan materi/data pendukung bagi investor.",
+      "Mengawal pipeline kemitraan, klien korporasi, dan relasi investor secara terukur sesuai target bisnis.",
     ],
     requirements: [
-      "Strategic thinking kuat",
-      "Paham TAM, SAM, SOM",
-      "Analisa competitive landscape",
-      "Visioner tapi tetap rasional",
+      "Kuat di partnership, relasi korporasi/institusi, negosiasi, dan pengelolaan akun (account management).",
+      "Mampu berkomunikasi secara profesional, terstruktur, dan kredibel dengan stakeholder eksternal maupun investor.",
+      "Paham metrik bisnis & kemitraan (pipeline, konversi, retensi, nilai kerja sama, dan indikator pertumbuhan).",
+      "Rapi dalam pencatatan/pelaporan, adaptif, dan berorientasi pada target.",
     ],
     aiWorkflow: [
-      "Market research mendalam",
-      "Trend analysis",
-      "Growth scenario simulation",
+      "Partnership, corporate & investor lead research",
+      "Proposal, pitch deck, investor update & account brief drafting",
+      "Partnership, BTB & investor outreach tracking",
     ],
     plusPoints: [
-      "Pengalaman di Health-tech / ed-tech",
-      "Pernah terlibat strategi awal startup",
+      "Pengalaman di B2B sales, business development, partnership, atau investor relations",
+      "Memiliki jaringan korporasi, sekolah/kampus, institusi, komunitas, atau ekosistem investor",
     ],
   },
   {
     id: "system-it",
-    title: "IT System",
-    shortDesc: "Pengembangan MVP dan Fondasi Teknis",
-    quote: '"MVP Development & Technical Foundation"',
+    title: "IT Internal",
+    shortDesc: "Platform Terintegrasi dan Keamanan Sistem",
     icon: Terminal,
+    respLabel: "TANGGUNG JAWAB UTAMA",
+    reqLabel: "KUALIFIKASI WAJIB",
     responsibilities: [
-      "Pengembangan website MVP (landing page + fitur dasar)",
-      "Implementasi struktur halaman & user flow sederhana",
-      "Integrasi form, konten dasar, dan kebutuhan teknis awal",
-      "Diskusi teknis terkait struktur web yang rapi & scalable",
+      "Mengembangkan, memelihara, dan mengoptimalkan platform web terintegrasi untuk alur BTC (individu), BTB (perusahaan/klien), Expert Partner Portal, dan Admin Dashboard (mencakup assessment, auto scoring, auto matching, penjadwalan/sesi, voucher corporate, batch onboarding, serta pencatatan layanan dan transaksi)",
+      "Mengelola dan mengintegrasikan alur backend, basis data, API, serta layanan pendukung seperti pembayaran digital, notifikasi email/WhatsApp, dan tautan pertemuan daring",
+      "Menjaga keamanan sistem, kerahasiaan data pengguna, pembatasan hak akses berbasis peran (role-based access control), serta pencatatan aktivitas sistem (audit trail)",
+      "Melakukan monitoring, troubleshooting, pemeliharaan rutin, pembaruan fitur bertahap, serta penyusunan dokumentasi teknis dan handover internal agar sistem mudah dikelola jangka panjang",
     ],
     requirements: [
-      "Menguasai dasar frontend (HTML, CSS, JS atau framework relevan)",
-      "Terbiasa bekerja berbasis proyek dan milestone",
-      "Komunikatif dan bertanggung jawab pada output",
-      "Memiliki pengalaman pengembangan website",
+      "Memahami pengembangan aplikasi web modern secara menyeluruh (frontend dan backend), termasuk alur data, API, dan pengelolaan basis data",
+      "Memiliki pemahaman dasar hingga menengah terkait keamanan aplikasi, autentikasi, otorisasi peran pengguna, dan perlindungan data",
+      "Terbiasa melakukan debugging, pengujian alur sistem, version control, dan deployment aplikasi web secara rapi",
+      "Mampu menerjemahkan kebutuhan alur bisnis/operasional menjadi fitur sistem yang stabil dan terukur",
+    ],
+    subSections: [
+      {
+        heading: "Pola Kerja & Ekspektasi",
+        groups: [
+          {
+            label: "Prinsip Kerja",
+            items: [
+              "Berorientasi pada operasional berkelanjutan, stabilitas sistem, dan perbaikan iteratif, bukan sekadar penyelesaian proyek satu kali",
+              "Mampu bekerja secara terstruktur, mandiri, dan kolaboratif dalam tim yang ramping (lean) dengan prioritas yang jelas sesuai fase pengembangan produk",
+              "Menjunjung tinggi akurasi, keandalan sistem, dan kerahasiaan data sensitif pengguna",
+            ],
+          },
+        ],
+      },
     ],
     aiWorkflow: [
-      "AI Assisted Coding & Refactoring",
-      "Debugging & Error Analysis",
-      "Automated Documentation",
+      "Mampu memanfaatkan AI tools secara efektif untuk mempercepat coding, refactoring, analisis error/debugging, pengujian, dan penyusunan dokumentasi teknis",
+      "Menerapkan pendekatan AI-assisted yang tetap menjaga kualitas kode, keamanan data, dan kesederhanaan arsitektur sesuai prioritas fase produk",
     ],
     plusPoints: [
-      "Familiar dengan React / Tailwind",
-      "Paham konsep dasar deployment (Vercel/Netlify)",
+      "Berpengalaman membangun dashboard multi-peran (admin/partner/user) dan sistem reservasi/penjadwalan atau asesmen daring",
+      "Berpengalaman mengintegrasikan payment gateway (seperti Xendit), webhook, atau layanan notifikasi/perpesanan (seperti WhatsApp API)",
+      "Memahami arsitektur modular, konfigurasi cloud/server, serta praktik terbaik keamanan dan privasi data aplikasi",
     ],
   },
   {
@@ -756,19 +876,21 @@ export default function Home() {
                         )}
 
                         {/* Nilai Tambah */}
-                        <div className="mt-5">
-                          <div className="flex items-center gap-2 mb-2">
-                            <PlusCircle className="w-4 h-4 text-slate-500" />
-                            <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
-                              NILAI TAMBAH
-                            </h4>
+                        {div.plusPoints.length > 0 && (
+                          <div className="mt-5">
+                            <div className="flex items-center gap-2 mb-2">
+                              <PlusCircle className="w-4 h-4 text-slate-500" />
+                              <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-slate-500">
+                                NILAI TAMBAH
+                              </h4>
+                            </div>
+                            <ul className="space-y-1.5 text-[13px] italic text-slate-500">
+                              {div.plusPoints.map((plus) => (
+                                <li key={plus}>+ {plus}</li>
+                              ))}
+                            </ul>
                           </div>
-                          <ul className="space-y-1.5 text-[13px] italic text-slate-500">
-                            {div.plusPoints.map((plus) => (
-                              <li key={plus}>+ {plus}</li>
-                            ))}
-                          </ul>
-                        </div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -803,8 +925,8 @@ export default function Home() {
               Pasca Investment: PKWT
             </h3>
             <p className="mt-2 text-sm text-white/75 leading-relaxed">
-              PKWT dengan gaji dan tunjangan lengkap sesuai standar kerja dengan
-              standar UMK Jakarta Selatan.
+              PKWT dengan gajih dan tunjangan lengkap sesuai standar kerja dengan
+              standar UMR Jakarta Selatan
             </p>
           </div>
 
