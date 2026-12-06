@@ -291,33 +291,6 @@ const divisions: DivisionItem[] = [
     ],
   },
   {
-    id: "admin-bisnis",
-    title: "Business Administration",
-    shortDesc: "Struktur, Dokumen, dan Kesiapan Investor",
-    quote: '"Struktur, dokumen, dan kesiapan investor"',
-    icon: Briefcase,
-    responsibilities: [
-      "Merapikan & menyusun pitch deck draft & executive summary",
-      "Menyiapkan dokumen pendukung investasi",
-      "Mengelola timeline, versioning, dan data room awal",
-      "Support administratif founder",
-    ],
-    requirements: [
-      "Detail-oriented & rapi",
-      "Kemampuan olah data menjadi dokumen terstruktur",
-      "Familiar dengan Google Workspace / Notion",
-    ],
-    aiWorkflow: [
-      "Structuring dokumen & ringkasan eksekutif",
-      "Drafting laporan & notulensi",
-      "Organisasi data room",
-    ],
-    plusPoints: [
-      "Pengalaman administratif atau sekretaris proyek",
-      "Paham alur dokumen fundraising startup",
-    ],
-  },
-  {
     id: "tim-design",
     title: "Design Team",
     shortDesc: "Cerita Visual dan Kejelasan Ide",
