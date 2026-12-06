@@ -1000,9 +1000,6 @@ export default function Home() {
           <p className="mt-10 text-center text-xs italic text-slate-400">
             *Seluruh proses dilakukan secara online
           </p>
-          <p className="mt-1.5 text-center text-xs italic text-slate-400">
-            *Batas registrasi: 24 Desember 2026
-          </p>
         </section>
 
         {/* CTA FOOTER (TOMBOL DAFTAR SEKARANG LANGSUNG KE LINK PERTAMA) */}
