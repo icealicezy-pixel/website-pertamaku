@@ -262,7 +262,7 @@ const divisions: DivisionItem[] = [
     id: "people-organizational-support",
     title: "People & Organizational Support",
     shortDesc:
-      "Seleksi, Performance, & Development SDM Internal",
+      "Mengelola rekrutmen tim internal, administrasi kepegawaian, budaya kerja berbasis kesehatan mental (mental wellbeing culture), dan pengembangan kompetensi internal",
     icon: Users,
     respLabel: "TANGGUNG JAWAB",
     reqLabel: "KRITERIA WAJIB",
@@ -327,6 +327,7 @@ const divisions: DivisionItem[] = [
     shortDesc: "Kontrol Anggaran & Kas",
     icon: PieChart,
     reqLabel: "KRITERIA & KOMPETENSI KANDIDAT FINANCE",
+    responsibilities: [],
     requirements: [
       "Memahami siklus akuntansi berbasis akrual (PSAK), perpajakan badan/mitra, dan pengelolaan payroll.",
       "Terbiasa melakukan rekonsiliasi transaksi digital (payment gateway), pengelolaan arus kas (cashflow), dan kontrol anggaran berbasis milestone.",
@@ -735,25 +736,36 @@ export default function Home() {
                           )}
 
                           {/* Tanggung Jawab / Fokus Peran */}
-                          <div className={div.quote ? "mt-5" : "mt-1"}>
-                            <div className="flex items-center gap-2.5 mb-2.5">
-                              <span className="w-1 h-4 bg-[#69BEEF] rounded-full" />
-                              <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
-                                {div.respLabel || "TANGGUNG JAWAB"}
-                              </h4>
+                          {div.responsibilities.length > 0 && (
+                            <div className={div.quote ? "mt-5" : "mt-1"}>
+                              <div className="flex items-center gap-2.5 mb-2.5">
+                                <span className="w-1 h-4 bg-[#69BEEF] rounded-full" />
+                                <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
+                                  {div.respLabel || "TANGGUNG JAWAB"}
+                                </h4>
+                              </div>
+                              <ul className="space-y-2 text-slate-600 text-[13.5px] leading-relaxed">
+                                {div.responsibilities.map((item) => (
+                                  <li
+                                    key={item}
+                                    className="flex items-start gap-2.5"
+                                  >
+                                    <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 shrink-0" />
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
                             </div>
-                            <ul className="space-y-2 text-slate-600 text-[13.5px] leading-relaxed">
-                              {div.responsibilities.map((item) => (
-                                <li key={item} className="flex items-start gap-2.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 shrink-0" />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+                          )}
 
                           {/* Card Kriteria Wajib & AI Workflow */}
-                          <div className="mt-5 rounded-2xl bg-[#F7F4F2]/75 border border-slate-100 p-4">
+                          <div
+                            className={
+                              div.responsibilities.length > 0 || div.quote
+                                ? "mt-5 rounded-2xl bg-[#F7F4F2]/75 border border-slate-100 p-4"
+                                : "mt-1 rounded-2xl bg-[#F7F4F2]/75 border border-slate-100 p-4"
+                            }
+                          >
                             <div className="flex items-center gap-2 mb-3">
                               <CheckCircle2 className="w-4 h-4 text-[#232323]" />
                               <h4 className="text-xs font-[family-name:var(--font-poppins)] font-semibold tracking-wider uppercase text-[#232323]">
