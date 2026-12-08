@@ -105,7 +105,7 @@ const divisions: DivisionItem[] = [
     ],
     subSections: [
       {
-        heading: "2. Psikolog S1 (Konsultan)",
+        heading: "1. Psikolog S1 (Konsultan)",
         focus:
           "Fokus: Konseling non-klinis, edukasi psikologis, asesmen/pemetaan awal non-patologis, serta pendampingan penyesuaian hidup, karier, dan produktivitas.",
         groups: [
@@ -128,7 +128,7 @@ const divisions: DivisionItem[] = [
         ],
       },
       {
-        heading: "3. Psikolog Klinis",
+        heading: "2. Psikolog Klinis",
         focus:
           "Fokus: Asesmen psikologis mendalam, penanganan kondisi klinis/emosional yang lebih kompleks, intervensi klinis, serta supervisi/penanganan kasus berisiko tinggi.",
         groups: [
@@ -151,7 +151,7 @@ const divisions: DivisionItem[] = [
         ],
       },
       {
-        heading: "4. Wellness Coach",
+        heading: "3. Wellness Coach",
         focus:
           "Fokus: Perubahan perilaku berkelanjutan (behavior change), pembentukan kebiasaan sehat, manajemen produktivitas, transisi/arah karier, dan holistic wellbeing.",
         groups: [
@@ -326,21 +326,7 @@ const divisions: DivisionItem[] = [
     title: "Finance",
     shortDesc: "Kontrol Anggaran & Kas",
     icon: PieChart,
-    respLabel: "TANGGUNG JAWAB",
     reqLabel: "KRITERIA & KOMPETENSI KANDIDAT FINANCE",
-    responsibilities: [
-      "Mengelola realisasi anggaran per fase (milestone-based budgeting) agar pengeluaran terkunci pada kesiapan deliverable di roadmap, bukan sekadar kalender.",
-      "Menjaga likuiditas, cash reserve, operating cash buffer, dan runway perusahaan dengan prinsip capital efficiency.",
-      "Memantau burn rate dan memastikan tidak terjadi pembengkakan biaya operasional (overhead).",
-      "Mengelola alur penagihan dan penerimaan pembayaran BTC (pembayaran penuh di muka) serta BTB (skema DP dan pelunasan berbasis milestone/termin kontrak).",
-      "Melakukan rekonsiliasi transaksi dan potongan biaya payment gateway secara berkala.",
-      "Menghitung dan memverifikasi pembagian pendapatan (revenue sharing) untuk layanan online dan offline, serta memproses payout manual ke psikolog/Expert Partner dengan akurat.",
-      "Mengelola administrasi penggajian tim inti, manajemen, dan staf operasional sesuai tahapan rekrutmen dan evaluasi KPI tahunan.",
-      "Memastikan kepatuhan perpajakan perusahaan dan mitra (PPh 21, PPh 23, PPN sesuai ketentuan) serta administrasi BPJS.",
-      "Menyusun pencatatan akuntansi berbasis akrual (standar PSAK), laporan keuangan bulanan/tahunan, serta laporan transparansi berkala untuk jajaran direksi, komisaris, dan investor.",
-      "Memantau struktur biaya langsung (COGS), efisiensi biaya venue/operasional program, serta rasio kesehatan unit economics pada segmen BTC maupun BTB.",
-      "Menjadi penjaga single source of truth data keuangan lintas divisi dan menyederhanakan analisis angka menjadi rekomendasi keputusan bisnis yang rasional bagi CEO dan tim non-finance.",
-    ],
     requirements: [
       "Memahami siklus akuntansi berbasis akrual (PSAK), perpajakan badan/mitra, dan pengelolaan payroll.",
       "Terbiasa melakukan rekonsiliasi transaksi digital (payment gateway), pengelolaan arus kas (cashflow), dan kontrol anggaran berbasis milestone.",
